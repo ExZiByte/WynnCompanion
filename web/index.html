@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wynn Companion</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark">W</span><div><strong>Wynn Companion</strong><span>Local profession tracker</span></div></div>
+  <nav aria-label="Main navigation">
+    <button class="nav active" data-view="shopping"><span class="nav-icon">▤</span> Shopping list <span class="nav-count" id="navOutstanding">—</span></button>
+    <button class="nav" data-view="crafting"><span class="nav-icon">⚒</span> Crafting tracker <span class="nav-count" id="navPending" hidden>0</span></button>
+    <button class="nav" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div id="sideStatus" class="connection"><span class="status-dot"></span><span>Connecting…</span></div>
+    <small>Runs on this computer only</small>
+  </div>
+</aside>
+<main>
+  <header class="topbar"><div id="breadcrumb">Shopping list</div><div class="top-actions"><button class="button secondary" id="importButton">Import cart</button><button class="button secondary" id="exportButton">Export remaining</button><input type="file" id="fileInput" accept=".json,application/json" hidden></div></header>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <section id="shopping" class="view">
+    <div class="page-heading"><div><h1>Shopping list</h1><p id="cartName">Loading your cart…</p></div><button class="button primary" data-view="crafting">Open crafting tracker <span aria-hidden="true">→</span></button></div>
+    <div class="stat-grid" id="summary"></div>
+    <div id="liveBanner" class="notice" hidden></div>
+    <div class="list-panel">
+      <div class="list-toolbar"><div class="tabs" aria-label="Shopping filters">
+        <button data-filter="all" class="active">All items <span id="allCount"></span></button>
+        <button data-filter="outstanding">Outstanding <span id="outCount"></span></button>
+        <button data-filter="completed">Completed <span id="doneCount"></span></button>
+      </div><div class="toolbar-right"><label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search items" aria-label="Search shopping items"></label><select id="typeFilter" aria-label="Item type"><option value="all">All types</option><option value="MATERIAL">Materials</option><option value="INGREDIENT">Ingredients</option></select><select id="sortFilter" aria-label="Sort"><option value="name">Name A–Z</option><option value="needed">Most needed</option><option value="remaining">Largest requirement</option><option value="progress">Closest to complete</option></select></div></div>
+      <div id="shoppingList"></div>
+    </div>
+  </section>
+  <section id="crafting" class="view" hidden>
+    <div class="page-heading"><div><h1>Crafting tracker</h1><p>Record crafts and reduce the remaining shopping requirements.</p></div><button class="button secondary" data-view="shopping">Back to shopping list</button></div>
+    <div class="notice estimate"><strong>Planning estimate</strong> · Levels 103–117 are extrapolated. Mark a bracket complete when you reach its target, even if you used fewer crafts.</div>
+    <div id="professionCards" class="profession-grid"></div>
+    <div class="craft-layout">
+      <div class="list-panel"><div class="section-heading"><div><h2 id="professionTitle">Scribing</h2><p id="professionSubtitle"></p></div></div><div id="stageList"></div></div>
+      <div class="craft-side"><div class="list-panel" id="craftForm"></div><div class="list-panel" id="detectionPanel"></div></div>
+    </div>
+    <div class="list-panel" id="pendingPanel"></div>
+    <div class="list-panel" id="ledgerPanel"></div>
+  </section>
+  <section id="settings" class="view" hidden>
+    <div class="page-heading"><div><h1>Settings</h1><p>Game connection and local data</p></div></div>
+    <div class="settings-grid">
+      <section class="list-panel settings-card"><h2>Minecraft instance</h2><p>Choose the instance folder containing <code>config</code>, or select an exact WynnExtras cart file.</p>
+        <label for="instancePath">Instance folder or cart path</label><input id="instancePath" class="textfield" placeholder="/home/your-user/.local/share/PrismLauncher/instances/…"><div class="button-row"><button class="button primary" id="connectButton">Connect</button><button class="button secondary" id="detectButton">Detect instances</button><button class="button secondary" id="disconnectButton">Disconnect</button></div><div id="detectedPaths"></div><div id="connectionDetail" class="detail"></div>
+      </section>
+      <section class="list-panel settings-card"><h2>Shopping cart source</h2><p>Use your imported plan, or mirror the active WynnExtras cart without changing it.</p>
+        <label class="radio-choice"><input type="radio" name="mode" value="import"> <div><strong>Use imported cart</strong><small>Track this plan independently of game-side changes.</small></div></label>
+        <label class="radio-choice"><input type="radio" name="mode" value="follow"> <div><strong>Follow WynnExtras</strong><small>Update requirements from the live or saved game cart.</small></div></label>
+        <div class="button-row"><button class="button secondary" data-preset="full">Load 1–117 plan</button><button class="button secondary" data-preset="early">Load 1–103 plan</button></div>
+        <div class="detail">Progress is retained when switching carts. Craft deductions apply by matching item name, type and tier. Keep the original plan as the base; do not import an already reduced export on top of this ledger.</div>
+      </section>
+      <section class="list-panel settings-card"><h2>Crafting progress</h2><p>Logs and manual stock counts are saved on this computer. Resetting the ledger restores the original planned requirements in the dashboard.</p><button class="button danger" id="resetLedger">Reset crafting ledger</button></section>
+      <section class="list-panel settings-card"><h2>Bridge installation</h2><p>Copy <code>wynncompanion-0.1.0+1.21.11.jar</code> from the included <code>mod</code> folder into the Fabric instance's <code>mods</code> folder, alongside WynnExtras and Fabric API. Restart the game, then connect here.</p><div class="detail">The bridge reads WynnExtras' count service and writes a local snapshot. No external server, Minecraft commands, clicks or purchases are automated. Bank counts depend on WynnExtras' cached pages.</div></section>
+    </div>
+  </section>
+</main>
+</body>
+</html>

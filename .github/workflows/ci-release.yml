@@ -1,0 +1,107 @@
+name: Wynn Companion CI and release
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the VERSION in the default main branch after tests
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test Python dashboard and updater
+        run: python3 -m unittest discover -s tests -v
+      - name: Test JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test in tests/*.js; do node "$test"; done
+      - name: Compile Python source
+        run: python3 -m compileall -q -x '(^|/)(.git|dist|__pycache__)/' .
+      - name: Verify release package
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/build_release.py --tag "v$(cat VERSION)"
+          (cd dist && sha256sum -c *.sha256)
+          python3 - <<'PY'
+          import tempfile
+          from pathlib import Path
+          import wynn_update as u
+          root=Path.cwd()
+          tag='v'+(root/'VERSION').read_text().strip()
+          archive=(root/'dist'/f'wynn-companion-dashboard-{tag}.zip').read_bytes()
+          with tempfile.TemporaryDirectory() as tmp:
+              u.extract_archive(archive,Path(tmp),tag)
+              u.preflight(Path(tmp),root)
+          PY
+  release:
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            tag="v$(cat VERSION)"
+          else
+            tag="$GITHUB_REF_NAME"
+          fi
+          python3 scripts/build_release.py --tag "$tag"
+          printf 'RELEASE_TAG=%s\n' "$tag" >> "$GITHUB_ENV"
+      - name: Create version tag for manual publication
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if existing="$(gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --jq '.object.sha' 2>/dev/null)"; then
+            if [[ "$existing" != "$GITHUB_SHA" ]]; then
+              echo "Version tag belongs to another commit. Increment VERSION."
+              exit 1
+            fi
+          else
+            gh api --method POST "repos/$GH_REPO/git/refs" \
+              -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$GITHUB_SHA" >/dev/null
+          fi
+      - name: Publish tested release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$RELEASE_TAG" \
+            "dist/wynn-companion-dashboard-$RELEASE_TAG.zip" \
+            "dist/wynn-companion-dashboard-$RELEASE_TAG.zip.sha256" \
+            "dist/wynn-companion-updater.zip" \
+            --verify-tag --generate-notes --latest

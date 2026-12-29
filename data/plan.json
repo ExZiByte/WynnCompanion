@@ -1,0 +1,4052 @@
+[
+  {
+    "id": "scribing-1",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 1,
+    "end": 10,
+    "crafts": 4,
+    "materials": [
+      {
+        "name": "Gudgeon Oil",
+        "key": "MATERIAL:1:gudgeon_oil",
+        "total": 4,
+        "perCraft": 1
+      },
+      {
+        "name": "Oak Paper",
+        "key": "MATERIAL:1:oak_paper",
+        "total": 4,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Coastal Sand",
+        "key": "INGREDIENT:0:coastal_sand",
+        "total": 12,
+        "perCraft": 6
+      },
+      {
+        "name": "Fresh Water",
+        "key": "INGREDIENT:0:fresh_water",
+        "total": 12,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-10",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 10,
+    "end": 20,
+    "crafts": 7,
+    "materials": [
+      {
+        "name": "Trout Oil",
+        "key": "MATERIAL:1:trout_oil",
+        "total": 14,
+        "perCraft": 2
+      },
+      {
+        "name": "Birch Paper",
+        "key": "MATERIAL:1:birch_paper",
+        "total": 14,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Fresh Water",
+        "key": "INGREDIENT:0:fresh_water",
+        "total": 18,
+        "perCraft": 6
+      },
+      {
+        "name": "Bone Ash",
+        "key": "INGREDIENT:0:bone_ash",
+        "total": 24,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-20",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 20,
+    "end": 30,
+    "crafts": 12,
+    "materials": [
+      {
+        "name": "Salmon Oil",
+        "key": "MATERIAL:1:salmon_oil",
+        "total": 24,
+        "perCraft": 2
+      },
+      {
+        "name": "Willow Paper",
+        "key": "MATERIAL:1:willow_paper",
+        "total": 24,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Bone Ash",
+        "key": "INGREDIENT:0:bone_ash",
+        "total": 36,
+        "perCraft": 6
+      },
+      {
+        "name": "Blaze Powder",
+        "key": "INGREDIENT:0:blaze_powder",
+        "total": 36,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-30",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 30,
+    "end": 40,
+    "crafts": 18,
+    "materials": [
+      {
+        "name": "Carp Oil",
+        "key": "MATERIAL:1:carp_oil",
+        "total": 54,
+        "perCraft": 3
+      },
+      {
+        "name": "Acacia Paper",
+        "key": "MATERIAL:1:acacia_paper",
+        "total": 54,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Blaze Powder",
+        "key": "INGREDIENT:0:blaze_powder",
+        "total": 78,
+        "perCraft": 6
+      },
+      {
+        "name": "Gunpowder",
+        "key": "INGREDIENT:0:gunpowder",
+        "total": 30,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-40",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 40,
+    "end": 50,
+    "crafts": 25,
+    "materials": [
+      {
+        "name": "Icefish Oil",
+        "key": "MATERIAL:1:icefish_oil",
+        "total": 75,
+        "perCraft": 3
+      },
+      {
+        "name": "Spruce Paper",
+        "key": "MATERIAL:1:spruce_paper",
+        "total": 75,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gunpowder",
+        "key": "INGREDIENT:0:gunpowder",
+        "total": 102,
+        "perCraft": 6
+      },
+      {
+        "name": "Ghostly Essence",
+        "key": "INGREDIENT:0:ghostly_essence",
+        "total": 48,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-50",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 50,
+    "end": 60,
+    "crafts": 50,
+    "materials": [
+      {
+        "name": "Piranha Oil",
+        "key": "MATERIAL:1:piranha_oil",
+        "total": 200,
+        "perCraft": 4
+      },
+      {
+        "name": "Jungle Paper",
+        "key": "MATERIAL:1:jungle_paper",
+        "total": 200,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ghostly Essence",
+        "key": "INGREDIENT:0:ghostly_essence",
+        "total": 288,
+        "perCraft": 6
+      },
+      {
+        "name": "Lizard Tail",
+        "key": "INGREDIENT:0:lizard_tail",
+        "total": 12,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-60",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 60,
+    "end": 70,
+    "crafts": 88,
+    "materials": [
+      {
+        "name": "Koi Oil",
+        "key": "MATERIAL:1:koi_oil",
+        "total": 352,
+        "perCraft": 4
+      },
+      {
+        "name": "Dark Paper",
+        "key": "MATERIAL:1:dark_paper",
+        "total": 352,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Lizard Tail",
+        "key": "INGREDIENT:0:lizard_tail",
+        "total": 528,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-70",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 70,
+    "end": 80,
+    "crafts": 150,
+    "materials": [
+      {
+        "name": "Gylia Oil",
+        "key": "MATERIAL:1:gylia_oil",
+        "total": 750,
+        "perCraft": 5
+      },
+      {
+        "name": "Light Paper",
+        "key": "MATERIAL:1:light_paper",
+        "total": 750,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ghostly Membrane",
+        "key": "INGREDIENT:0:ghostly_membrane",
+        "total": 900,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-80",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 80,
+    "end": 90,
+    "crafts": 220,
+    "materials": [
+      {
+        "name": "Bass Oil",
+        "key": "MATERIAL:1:bass_oil",
+        "total": 1100,
+        "perCraft": 5
+      },
+      {
+        "name": "Pine Paper",
+        "key": "MATERIAL:1:pine_paper",
+        "total": 1100,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ghostly Membrane",
+        "key": "INGREDIENT:0:ghostly_membrane",
+        "total": 156,
+        "perCraft": 6
+      },
+      {
+        "name": "Magic Feather",
+        "key": "INGREDIENT:0:magic_feather",
+        "total": 564,
+        "perCraft": 6
+      },
+      {
+        "name": "Earthly Aura",
+        "key": "INGREDIENT:0:earthly_aura",
+        "total": 468,
+        "perCraft": 6
+      },
+      {
+        "name": "Fiery Aura",
+        "key": "INGREDIENT:0:fiery_aura",
+        "total": 132,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-90",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 90,
+    "end": 100,
+    "crafts": 424,
+    "materials": [
+      {
+        "name": "Molten Oil",
+        "key": "MATERIAL:1:molten_oil",
+        "total": 2544,
+        "perCraft": 6
+      },
+      {
+        "name": "Avo Paper",
+        "key": "MATERIAL:1:avo_paper",
+        "total": 2544,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Fiery Aura",
+        "key": "INGREDIENT:0:fiery_aura",
+        "total": 1116,
+        "perCraft": 6
+      },
+      {
+        "name": "Silver Feather",
+        "key": "INGREDIENT:0:silver_feather",
+        "total": 1428,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-100",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 100,
+    "end": 103,
+    "crafts": 178,
+    "materials": [
+      {
+        "name": "Starfish Oil",
+        "key": "MATERIAL:1:starfish_oil",
+        "total": 1068,
+        "perCraft": 6
+      },
+      {
+        "name": "Sky Paper",
+        "key": "MATERIAL:1:sky_paper",
+        "total": 1068,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Silver Feather",
+        "key": "INGREDIENT:0:silver_feather",
+        "total": 1068,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "scribing-103",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 103,
+    "end": 105,
+    "crafts": 156,
+    "materials": [
+      {
+        "name": "Starfish Oil",
+        "key": "MATERIAL:1:starfish_oil",
+        "total": 936,
+        "perCraft": 6
+      },
+      {
+        "name": "Sky Paper",
+        "key": "MATERIAL:1:sky_paper",
+        "total": 936,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Silver Feather",
+        "key": "INGREDIENT:0:silver_feather",
+        "total": 936,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "scribing-105",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 105,
+    "end": 110,
+    "crafts": 575,
+    "materials": [
+      {
+        "name": "Dernic Oil",
+        "key": "MATERIAL:1:dernic_oil",
+        "total": 3450,
+        "perCraft": 6
+      },
+      {
+        "name": "Dernic Paper",
+        "key": "MATERIAL:1:dernic_paper",
+        "total": 3450,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Silver Feather",
+        "key": "INGREDIENT:0:silver_feather",
+        "total": 3450,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "scribing-110",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 110,
+    "end": 115,
+    "crafts": 991,
+    "materials": [
+      {
+        "name": "Sturgeon Oil",
+        "key": "MATERIAL:1:sturgeon_oil",
+        "total": 6937,
+        "perCraft": 7
+      },
+      {
+        "name": "Maple Paper",
+        "key": "MATERIAL:1:maple_paper",
+        "total": 6937,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Silver Feather",
+        "key": "INGREDIENT:0:silver_feather",
+        "total": 5946,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "scribing-115",
+    "profession": "Scribing",
+    "recipe": "Scroll",
+    "start": 115,
+    "end": 117,
+    "crafts": 574,
+    "materials": [
+      {
+        "name": "Mahseer Oil",
+        "key": "MATERIAL:1:mahseer_oil",
+        "total": 4018,
+        "perCraft": 7
+      },
+      {
+        "name": "Redwood Paper",
+        "key": "MATERIAL:1:redwood_paper",
+        "total": 4018,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Silver Feather",
+        "key": "INGREDIENT:0:silver_feather",
+        "total": 3444,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "woodworking-1",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 1,
+    "end": 10,
+    "crafts": 3,
+    "materials": [
+      {
+        "name": "Oak Wood",
+        "key": "MATERIAL:1:oak_wood",
+        "total": 6,
+        "perCraft": 2
+      },
+      {
+        "name": "Wheat String",
+        "key": "MATERIAL:1:wheat_string",
+        "total": 3,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Rotten Flesh",
+        "key": "INGREDIENT:0:rotten_flesh",
+        "total": 6,
+        "perCraft": 6
+      },
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 12,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-10",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 10,
+    "end": 20,
+    "crafts": 6,
+    "materials": [
+      {
+        "name": "Birch Wood",
+        "key": "MATERIAL:1:birch_wood",
+        "total": 24,
+        "perCraft": 4
+      },
+      {
+        "name": "Barley String",
+        "key": "MATERIAL:1:barley_string",
+        "total": 12,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 36,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-20",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 20,
+    "end": 30,
+    "crafts": 7,
+    "materials": [
+      {
+        "name": "Willow Wood",
+        "key": "MATERIAL:1:willow_wood",
+        "total": 28,
+        "perCraft": 4
+      },
+      {
+        "name": "Oat String",
+        "key": "MATERIAL:1:oat_string",
+        "total": 14,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Waterlogged Branch",
+        "key": "INGREDIENT:0:waterlogged_branch",
+        "total": 30,
+        "perCraft": 6
+      },
+      {
+        "name": "Seagull Feather",
+        "key": "INGREDIENT:0:seagull_feather",
+        "total": 12,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-30",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 30,
+    "end": 40,
+    "crafts": 14,
+    "materials": [
+      {
+        "name": "Acacia Wood",
+        "key": "MATERIAL:1:acacia_wood",
+        "total": 84,
+        "perCraft": 6
+      },
+      {
+        "name": "Malt String",
+        "key": "MATERIAL:1:malt_string",
+        "total": 42,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Waterlogged Branch",
+        "key": "INGREDIENT:0:waterlogged_branch",
+        "total": 78,
+        "perCraft": 6
+      },
+      {
+        "name": "Seagull Feather",
+        "key": "INGREDIENT:0:seagull_feather",
+        "total": 6,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-40",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 40,
+    "end": 50,
+    "crafts": 22,
+    "materials": [
+      {
+        "name": "Spruce Wood",
+        "key": "MATERIAL:1:spruce_wood",
+        "total": 132,
+        "perCraft": 6
+      },
+      {
+        "name": "Hops String",
+        "key": "MATERIAL:1:hops_string",
+        "total": 66,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Waterlogged Branch",
+        "key": "INGREDIENT:0:waterlogged_branch",
+        "total": 54,
+        "perCraft": 6
+      },
+      {
+        "name": "Orc Eye",
+        "key": "INGREDIENT:0:orc_eye",
+        "total": 78,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-50",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 50,
+    "end": 60,
+    "crafts": 28,
+    "materials": [
+      {
+        "name": "Jungle Wood",
+        "key": "MATERIAL:1:jungle_wood",
+        "total": 224,
+        "perCraft": 8
+      },
+      {
+        "name": "Rye String",
+        "key": "MATERIAL:1:rye_string",
+        "total": 112,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Orc Eye",
+        "key": "INGREDIENT:0:orc_eye",
+        "total": 90,
+        "perCraft": 6
+      },
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 78,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-60",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 60,
+    "end": 70,
+    "crafts": 64,
+    "materials": [
+      {
+        "name": "Dark Wood",
+        "key": "MATERIAL:1:dark_wood",
+        "total": 512,
+        "perCraft": 8
+      },
+      {
+        "name": "Millet String",
+        "key": "MATERIAL:1:millet_string",
+        "total": 256,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 384,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-70",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 70,
+    "end": 80,
+    "crafts": 114,
+    "materials": [
+      {
+        "name": "Light Wood",
+        "key": "MATERIAL:1:light_wood",
+        "total": 1140,
+        "perCraft": 10
+      },
+      {
+        "name": "Decay String",
+        "key": "MATERIAL:1:decay_string",
+        "total": 570,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 360,
+        "perCraft": 6
+      },
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 324,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-80",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 80,
+    "end": 90,
+    "crafts": 192,
+    "materials": [
+      {
+        "name": "Pine Wood",
+        "key": "MATERIAL:1:pine_wood",
+        "total": 1920,
+        "perCraft": 10
+      },
+      {
+        "name": "Rice String",
+        "key": "MATERIAL:1:rice_string",
+        "total": 960,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 1152,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-90",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 90,
+    "end": 100,
+    "crafts": 356,
+    "materials": [
+      {
+        "name": "Avo Wood",
+        "key": "MATERIAL:1:avo_wood",
+        "total": 4272,
+        "perCraft": 12
+      },
+      {
+        "name": "Sorghum String",
+        "key": "MATERIAL:1:sorghum_string",
+        "total": 2136,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 2136,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-100",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 100,
+    "end": 103,
+    "crafts": 150,
+    "materials": [
+      {
+        "name": "Sky Wood",
+        "key": "MATERIAL:1:sky_wood",
+        "total": 1800,
+        "perCraft": 12
+      },
+      {
+        "name": "Hemp String",
+        "key": "MATERIAL:1:hemp_string",
+        "total": 900,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 900,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "woodworking-103",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 103,
+    "end": 105,
+    "crafts": 131,
+    "materials": [
+      {
+        "name": "Sky Wood",
+        "key": "MATERIAL:1:sky_wood",
+        "total": 1572,
+        "perCraft": 12
+      },
+      {
+        "name": "Hemp String",
+        "key": "MATERIAL:1:hemp_string",
+        "total": 786,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Unmeltable Ice",
+        "key": "INGREDIENT:0:unmeltable_ice",
+        "total": 786,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "woodworking-105",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 105,
+    "end": 110,
+    "crafts": 485,
+    "materials": [
+      {
+        "name": "Dernic Wood",
+        "key": "MATERIAL:1:dernic_wood",
+        "total": 5820,
+        "perCraft": 12
+      },
+      {
+        "name": "Dernic String",
+        "key": "MATERIAL:1:dernic_string",
+        "total": 2910,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Unmeltable Ice",
+        "key": "INGREDIENT:0:unmeltable_ice",
+        "total": 2910,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "woodworking-110",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 110,
+    "end": 115,
+    "crafts": 835,
+    "materials": [
+      {
+        "name": "Maple Wood",
+        "key": "MATERIAL:1:maple_wood",
+        "total": 11690,
+        "perCraft": 14
+      },
+      {
+        "name": "Jute String",
+        "key": "MATERIAL:1:jute_string",
+        "total": 5845,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Unmeltable Ice",
+        "key": "INGREDIENT:0:unmeltable_ice",
+        "total": 5010,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "woodworking-115",
+    "profession": "Woodworking",
+    "recipe": "Wand",
+    "start": 115,
+    "end": 117,
+    "crafts": 484,
+    "materials": [
+      {
+        "name": "Redwood Wood",
+        "key": "MATERIAL:1:redwood_wood",
+        "total": 6776,
+        "perCraft": 14
+      },
+      {
+        "name": "Heather String",
+        "key": "MATERIAL:1:heather_string",
+        "total": 3388,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Unmeltable Ice",
+        "key": "INGREDIENT:0:unmeltable_ice",
+        "total": 2904,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "jeweling-1",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 1,
+    "end": 10,
+    "crafts": 3,
+    "materials": [
+      {
+        "name": "Copper Gem",
+        "key": "MATERIAL:1:copper_gem",
+        "total": 9,
+        "perCraft": 3
+      },
+      {
+        "name": "Gudgeon Oil",
+        "key": "MATERIAL:1:gudgeon_oil",
+        "total": 3,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 18,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-10",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 10,
+    "end": 20,
+    "crafts": 5,
+    "materials": [
+      {
+        "name": "Granite Gem",
+        "key": "MATERIAL:1:granite_gem",
+        "total": 30,
+        "perCraft": 6
+      },
+      {
+        "name": "Trout Oil",
+        "key": "MATERIAL:1:trout_oil",
+        "total": 10,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 30,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-20",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 20,
+    "end": 30,
+    "crafts": 7,
+    "materials": [
+      {
+        "name": "Gold Gem",
+        "key": "MATERIAL:1:gold_gem",
+        "total": 42,
+        "perCraft": 6
+      },
+      {
+        "name": "Salmon Oil",
+        "key": "MATERIAL:1:salmon_oil",
+        "total": 14,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 24,
+        "perCraft": 6
+      },
+      {
+        "name": "Fake Tooth",
+        "key": "INGREDIENT:0:fake_tooth",
+        "total": 18,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-30",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 30,
+    "end": 40,
+    "crafts": 10,
+    "materials": [
+      {
+        "name": "Sandstone Gem",
+        "key": "MATERIAL:1:sandstone_gem",
+        "total": 90,
+        "perCraft": 9
+      },
+      {
+        "name": "Carp Oil",
+        "key": "MATERIAL:1:carp_oil",
+        "total": 30,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Fake Tooth",
+        "key": "INGREDIENT:0:fake_tooth",
+        "total": 48,
+        "perCraft": 6
+      },
+      {
+        "name": "Gold Bar",
+        "key": "INGREDIENT:0:gold_bar",
+        "total": 12,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-40",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 40,
+    "end": 50,
+    "crafts": 20,
+    "materials": [
+      {
+        "name": "Iron Gem",
+        "key": "MATERIAL:1:iron_gem",
+        "total": 180,
+        "perCraft": 9
+      },
+      {
+        "name": "Icefish Oil",
+        "key": "MATERIAL:1:icefish_oil",
+        "total": 60,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Fake Tooth",
+        "key": "INGREDIENT:0:fake_tooth",
+        "total": 108,
+        "perCraft": 6
+      },
+      {
+        "name": "Gold Bar",
+        "key": "INGREDIENT:0:gold_bar",
+        "total": 12,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-50",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 50,
+    "end": 60,
+    "crafts": 36,
+    "materials": [
+      {
+        "name": "Silver Gem",
+        "key": "MATERIAL:1:silver_gem",
+        "total": 432,
+        "perCraft": 12
+      },
+      {
+        "name": "Piranha Oil",
+        "key": "MATERIAL:1:piranha_oil",
+        "total": 144,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Fake Tooth",
+        "key": "INGREDIENT:0:fake_tooth",
+        "total": 192,
+        "perCraft": 6
+      },
+      {
+        "name": "Gold Bar",
+        "key": "INGREDIENT:0:gold_bar",
+        "total": 24,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-60",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 60,
+    "end": 70,
+    "crafts": 64,
+    "materials": [
+      {
+        "name": "Cobalt Gem",
+        "key": "MATERIAL:1:cobalt_gem",
+        "total": 768,
+        "perCraft": 12
+      },
+      {
+        "name": "Koi Oil",
+        "key": "MATERIAL:1:koi_oil",
+        "total": 256,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gold Bar",
+        "key": "INGREDIENT:0:gold_bar",
+        "total": 288,
+        "perCraft": 6
+      },
+      {
+        "name": "Pillaged Fragment",
+        "key": "INGREDIENT:0:pillaged_fragment",
+        "total": 48,
+        "perCraft": 6
+      },
+      {
+        "name": "Broken Antic Bead",
+        "key": "INGREDIENT:0:broken_antic_bead",
+        "total": 48,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-70",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 70,
+    "end": 80,
+    "crafts": 78,
+    "materials": [
+      {
+        "name": "Kanderstone Gem",
+        "key": "MATERIAL:1:kanderstone_gem",
+        "total": 1170,
+        "perCraft": 15
+      },
+      {
+        "name": "Gylia Oil",
+        "key": "MATERIAL:1:gylia_oil",
+        "total": 390,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Broken Antic Bead",
+        "key": "INGREDIENT:0:broken_antic_bead",
+        "total": 48,
+        "perCraft": 6
+      },
+      {
+        "name": "Lost Talisman",
+        "key": "INGREDIENT:0:lost_talisman",
+        "total": 60,
+        "perCraft": 6
+      },
+      {
+        "name": "Stack of Coins",
+        "key": "INGREDIENT:0:stack_of_coins",
+        "total": 360,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-80",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 80,
+    "end": 90,
+    "crafts": 136,
+    "materials": [
+      {
+        "name": "Diamond Gem",
+        "key": "MATERIAL:1:diamond_gem",
+        "total": 2040,
+        "perCraft": 15
+      },
+      {
+        "name": "Bass Oil",
+        "key": "MATERIAL:1:bass_oil",
+        "total": 680,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Stack of Coins",
+        "key": "INGREDIENT:0:stack_of_coins",
+        "total": 456,
+        "perCraft": 6
+      },
+      {
+        "name": "Ivory Tusk",
+        "key": "INGREDIENT:0:ivory_tusk",
+        "total": 360,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-90",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 90,
+    "end": 100,
+    "crafts": 226,
+    "materials": [
+      {
+        "name": "Molten Gem",
+        "key": "MATERIAL:1:molten_gem",
+        "total": 4068,
+        "perCraft": 18
+      },
+      {
+        "name": "Molten Oil",
+        "key": "MATERIAL:1:molten_oil",
+        "total": 1356,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ivory Tusk",
+        "key": "INGREDIENT:0:ivory_tusk",
+        "total": 1356,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-100",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 100,
+    "end": 103,
+    "crafts": 84,
+    "materials": [
+      {
+        "name": "Voidstone Gem",
+        "key": "MATERIAL:1:voidstone_gem",
+        "total": 1512,
+        "perCraft": 18
+      },
+      {
+        "name": "Starfish Oil",
+        "key": "MATERIAL:1:starfish_oil",
+        "total": 504,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ivory Tusk",
+        "key": "INGREDIENT:0:ivory_tusk",
+        "total": 504,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "jeweling-103",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 103,
+    "end": 105,
+    "crafts": 74,
+    "materials": [
+      {
+        "name": "Voidstone Gem",
+        "key": "MATERIAL:1:voidstone_gem",
+        "total": 1332,
+        "perCraft": 18
+      },
+      {
+        "name": "Starfish Oil",
+        "key": "MATERIAL:1:starfish_oil",
+        "total": 444,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Skyraider Coin",
+        "key": "INGREDIENT:0:skyraider_coin",
+        "total": 444,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "jeweling-105",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 105,
+    "end": 110,
+    "crafts": 272,
+    "materials": [
+      {
+        "name": "Dernic Gem",
+        "key": "MATERIAL:1:dernic_gem",
+        "total": 4896,
+        "perCraft": 18
+      },
+      {
+        "name": "Dernic Oil",
+        "key": "MATERIAL:1:dernic_oil",
+        "total": 1632,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Skyraider Coin",
+        "key": "INGREDIENT:0:skyraider_coin",
+        "total": 1632,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "jeweling-110",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 110,
+    "end": 115,
+    "crafts": 468,
+    "materials": [
+      {
+        "name": "Titanium Gem",
+        "key": "MATERIAL:1:titanium_gem",
+        "total": 9828,
+        "perCraft": 21
+      },
+      {
+        "name": "Sturgeon Oil",
+        "key": "MATERIAL:1:sturgeon_oil",
+        "total": 3276,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Skyraider Coin",
+        "key": "INGREDIENT:0:skyraider_coin",
+        "total": 2808,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "jeweling-115",
+    "profession": "Jeweling",
+    "recipe": "Necklace",
+    "start": 115,
+    "end": 117,
+    "crafts": 271,
+    "materials": [
+      {
+        "name": "Cinnabar Gem",
+        "key": "MATERIAL:1:cinnabar_gem",
+        "total": 5691,
+        "perCraft": 21
+      },
+      {
+        "name": "Mahseer Oil",
+        "key": "MATERIAL:1:mahseer_oil",
+        "total": 1897,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Skyraider Coin",
+        "key": "INGREDIENT:0:skyraider_coin",
+        "total": 1626,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "tailoring-1",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 1,
+    "end": 10,
+    "crafts": 3,
+    "materials": [
+      {
+        "name": "Copper Ingot",
+        "key": "MATERIAL:1:copper_ingot",
+        "total": 6,
+        "perCraft": 2
+      },
+      {
+        "name": "Wheat String",
+        "key": "MATERIAL:1:wheat_string",
+        "total": 3,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wool",
+        "key": "INGREDIENT:0:wool",
+        "total": 6,
+        "perCraft": 6
+      },
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 12,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-10",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 10,
+    "end": 20,
+    "crafts": 6,
+    "materials": [
+      {
+        "name": "Granite Ingot",
+        "key": "MATERIAL:1:granite_ingot",
+        "total": 24,
+        "perCraft": 4
+      },
+      {
+        "name": "Barley String",
+        "key": "MATERIAL:1:barley_string",
+        "total": 12,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 36,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-20",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 20,
+    "end": 30,
+    "crafts": 7,
+    "materials": [
+      {
+        "name": "Gold Ingot",
+        "key": "MATERIAL:1:gold_ingot",
+        "total": 28,
+        "perCraft": 4
+      },
+      {
+        "name": "Oat String",
+        "key": "MATERIAL:1:oat_string",
+        "total": 14,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forest Web",
+        "key": "INGREDIENT:0:forest_web",
+        "total": 6,
+        "perCraft": 6
+      },
+      {
+        "name": "Bone Meal",
+        "key": "INGREDIENT:0:bone_meal",
+        "total": 36,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-30",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 30,
+    "end": 40,
+    "crafts": 12,
+    "materials": [
+      {
+        "name": "Sandstone Ingot",
+        "key": "MATERIAL:1:sandstone_ingot",
+        "total": 72,
+        "perCraft": 6
+      },
+      {
+        "name": "Malt String",
+        "key": "MATERIAL:1:malt_string",
+        "total": 36,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Cracked Skin",
+        "key": "INGREDIENT:0:cracked_skin",
+        "total": 72,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-40",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 40,
+    "end": 50,
+    "crafts": 21,
+    "materials": [
+      {
+        "name": "Iron Ingot",
+        "key": "MATERIAL:1:iron_ingot",
+        "total": 126,
+        "perCraft": 6
+      },
+      {
+        "name": "Hops String",
+        "key": "MATERIAL:1:hops_string",
+        "total": 63,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Cracked Skin",
+        "key": "INGREDIENT:0:cracked_skin",
+        "total": 36,
+        "perCraft": 6
+      },
+      {
+        "name": "Orc Eye",
+        "key": "INGREDIENT:0:orc_eye",
+        "total": 36,
+        "perCraft": 6
+      },
+      {
+        "name": "Snow Clump",
+        "key": "INGREDIENT:0:snow_clump",
+        "total": 54,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-50",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 50,
+    "end": 60,
+    "crafts": 34,
+    "materials": [
+      {
+        "name": "Silver Ingot",
+        "key": "MATERIAL:1:silver_ingot",
+        "total": 272,
+        "perCraft": 8
+      },
+      {
+        "name": "Rye String",
+        "key": "MATERIAL:1:rye_string",
+        "total": 136,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Snow Clump",
+        "key": "INGREDIENT:0:snow_clump",
+        "total": 120,
+        "perCraft": 6
+      },
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 84,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-60",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 60,
+    "end": 70,
+    "crafts": 64,
+    "materials": [
+      {
+        "name": "Cobalt Ingot",
+        "key": "MATERIAL:1:cobalt_ingot",
+        "total": 512,
+        "perCraft": 8
+      },
+      {
+        "name": "Millet String",
+        "key": "MATERIAL:1:millet_string",
+        "total": 256,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 384,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-70",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 70,
+    "end": 80,
+    "crafts": 120,
+    "materials": [
+      {
+        "name": "Kanderstone Ingot",
+        "key": "MATERIAL:1:kanderstone_ingot",
+        "total": 1200,
+        "perCraft": 10
+      },
+      {
+        "name": "Decay String",
+        "key": "MATERIAL:1:decay_string",
+        "total": 600,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 540,
+        "perCraft": 6
+      },
+      {
+        "name": "Gert Skin",
+        "key": "INGREDIENT:0:gert_skin",
+        "total": 180,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-80",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 80,
+    "end": 90,
+    "crafts": 186,
+    "materials": [
+      {
+        "name": "Diamond Ingot",
+        "key": "MATERIAL:1:diamond_ingot",
+        "total": 1860,
+        "perCraft": 10
+      },
+      {
+        "name": "Rice String",
+        "key": "MATERIAL:1:rice_string",
+        "total": 930,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gert Skin",
+        "key": "INGREDIENT:0:gert_skin",
+        "total": 948,
+        "perCraft": 6
+      },
+      {
+        "name": "Hunter's Disguise",
+        "key": "INGREDIENT:0:hunter_s_disguise",
+        "total": 168,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-90",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 90,
+    "end": 100,
+    "crafts": 352,
+    "materials": [
+      {
+        "name": "Molten Ingot",
+        "key": "MATERIAL:1:molten_ingot",
+        "total": 4224,
+        "perCraft": 12
+      },
+      {
+        "name": "Sorghum String",
+        "key": "MATERIAL:1:sorghum_string",
+        "total": 2112,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wybel Fluff",
+        "key": "INGREDIENT:0:wybel_fluff",
+        "total": 2112,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-100",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 100,
+    "end": 103,
+    "crafts": 132,
+    "materials": [
+      {
+        "name": "Voidstone Ingot",
+        "key": "MATERIAL:1:voidstone_ingot",
+        "total": 1584,
+        "perCraft": 12
+      },
+      {
+        "name": "Hemp String",
+        "key": "MATERIAL:1:hemp_string",
+        "total": 792,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wybel Fluff",
+        "key": "INGREDIENT:0:wybel_fluff",
+        "total": 792,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "tailoring-103",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 103,
+    "end": 105,
+    "crafts": 116,
+    "materials": [
+      {
+        "name": "Voidstone Ingot",
+        "key": "MATERIAL:1:voidstone_ingot",
+        "total": 1392,
+        "perCraft": 12
+      },
+      {
+        "name": "Hemp String",
+        "key": "MATERIAL:1:hemp_string",
+        "total": 696,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Sentient Shadow",
+        "key": "INGREDIENT:0:sentient_shadow",
+        "total": 696,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "tailoring-105",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 105,
+    "end": 110,
+    "crafts": 427,
+    "materials": [
+      {
+        "name": "Dernic Ingot",
+        "key": "MATERIAL:1:dernic_ingot",
+        "total": 5124,
+        "perCraft": 12
+      },
+      {
+        "name": "Dernic String",
+        "key": "MATERIAL:1:dernic_string",
+        "total": 2562,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Sentient Shadow",
+        "key": "INGREDIENT:0:sentient_shadow",
+        "total": 2562,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "tailoring-110",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 110,
+    "end": 115,
+    "crafts": 735,
+    "materials": [
+      {
+        "name": "Titanium Ingot",
+        "key": "MATERIAL:1:titanium_ingot",
+        "total": 10290,
+        "perCraft": 14
+      },
+      {
+        "name": "Jute String",
+        "key": "MATERIAL:1:jute_string",
+        "total": 5145,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Sentient Shadow",
+        "key": "INGREDIENT:0:sentient_shadow",
+        "total": 4410,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "tailoring-115",
+    "profession": "Tailoring",
+    "recipe": "Leggings",
+    "start": 115,
+    "end": 117,
+    "crafts": 426,
+    "materials": [
+      {
+        "name": "Cinnabar Ingot",
+        "key": "MATERIAL:1:cinnabar_ingot",
+        "total": 5964,
+        "perCraft": 14
+      },
+      {
+        "name": "Heather String",
+        "key": "MATERIAL:1:heather_string",
+        "total": 2982,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Sentient Shadow",
+        "key": "INGREDIENT:0:sentient_shadow",
+        "total": 2556,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "cooking-1",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 1,
+    "end": 10,
+    "crafts": 3,
+    "materials": [
+      {
+        "name": "Gudgeon Meat",
+        "key": "MATERIAL:1:gudgeon_meat",
+        "total": 6,
+        "perCraft": 2
+      },
+      {
+        "name": "Wheat Grains",
+        "key": "MATERIAL:1:wheat_grains",
+        "total": 3,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Potato",
+        "key": "INGREDIENT:0:potato",
+        "total": 18,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-10",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 10,
+    "end": 20,
+    "crafts": 5,
+    "materials": [
+      {
+        "name": "Trout Meat",
+        "key": "MATERIAL:1:trout_meat",
+        "total": 20,
+        "perCraft": 4
+      },
+      {
+        "name": "Barley Grains",
+        "key": "MATERIAL:1:barley_grains",
+        "total": 10,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Potato",
+        "key": "INGREDIENT:0:potato",
+        "total": 6,
+        "perCraft": 6
+      },
+      {
+        "name": "Pigman Meat",
+        "key": "INGREDIENT:0:pigman_meat",
+        "total": 24,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-20",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 20,
+    "end": 30,
+    "crafts": 9,
+    "materials": [
+      {
+        "name": "Salmon Meat",
+        "key": "MATERIAL:1:salmon_meat",
+        "total": 36,
+        "perCraft": 4
+      },
+      {
+        "name": "Oat Grains",
+        "key": "MATERIAL:1:oat_grains",
+        "total": 18,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Pigman Meat",
+        "key": "INGREDIENT:0:pigman_meat",
+        "total": 54,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-30",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 30,
+    "end": 40,
+    "crafts": 12,
+    "materials": [
+      {
+        "name": "Carp Meat",
+        "key": "MATERIAL:1:carp_meat",
+        "total": 72,
+        "perCraft": 6
+      },
+      {
+        "name": "Malt Grains",
+        "key": "MATERIAL:1:malt_grains",
+        "total": 36,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Mashed Insect",
+        "key": "INGREDIENT:0:mashed_insect",
+        "total": 72,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-40",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 40,
+    "end": 50,
+    "crafts": 22,
+    "materials": [
+      {
+        "name": "Icefish Meat",
+        "key": "MATERIAL:1:icefish_meat",
+        "total": 132,
+        "perCraft": 6
+      },
+      {
+        "name": "Hops Grains",
+        "key": "MATERIAL:1:hops_grains",
+        "total": 66,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Mashed Insect",
+        "key": "INGREDIENT:0:mashed_insect",
+        "total": 66,
+        "perCraft": 6
+      },
+      {
+        "name": "Bandit Rations",
+        "key": "INGREDIENT:0:bandit_rations",
+        "total": 66,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-50",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 50,
+    "end": 60,
+    "crafts": 36,
+    "materials": [
+      {
+        "name": "Piranha Meat",
+        "key": "MATERIAL:1:piranha_meat",
+        "total": 288,
+        "perCraft": 8
+      },
+      {
+        "name": "Rye Grains",
+        "key": "MATERIAL:1:rye_grains",
+        "total": 144,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Bandit Rations",
+        "key": "INGREDIENT:0:bandit_rations",
+        "total": 36,
+        "perCraft": 6
+      },
+      {
+        "name": "Stolen Harvest",
+        "key": "INGREDIENT:0:stolen_harvest",
+        "total": 180,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-60",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 60,
+    "end": 70,
+    "crafts": 62,
+    "materials": [
+      {
+        "name": "Koi Meat",
+        "key": "MATERIAL:1:koi_meat",
+        "total": 496,
+        "perCraft": 8
+      },
+      {
+        "name": "Millet Grains",
+        "key": "MATERIAL:1:millet_grains",
+        "total": 248,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Stolen Harvest",
+        "key": "INGREDIENT:0:stolen_harvest",
+        "total": 84,
+        "perCraft": 6
+      },
+      {
+        "name": "Lizard Tail",
+        "key": "INGREDIENT:0:lizard_tail",
+        "total": 252,
+        "perCraft": 6
+      },
+      {
+        "name": "Leafy Stalk",
+        "key": "INGREDIENT:0:leafy_stalk",
+        "total": 36,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-70",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 70,
+    "end": 80,
+    "crafts": 106,
+    "materials": [
+      {
+        "name": "Gylia Meat",
+        "key": "MATERIAL:1:gylia_meat",
+        "total": 1060,
+        "perCraft": 10
+      },
+      {
+        "name": "Decay Grains",
+        "key": "MATERIAL:1:decay_grains",
+        "total": 530,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Severed Heart",
+        "key": "INGREDIENT:0:severed_heart",
+        "total": 564,
+        "perCraft": 6
+      },
+      {
+        "name": "Pig's Remains",
+        "key": "INGREDIENT:0:pig_s_remains",
+        "total": 72,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-80",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 80,
+    "end": 90,
+    "crafts": 204,
+    "materials": [
+      {
+        "name": "Bass Meat",
+        "key": "MATERIAL:1:bass_meat",
+        "total": 2040,
+        "perCraft": 10
+      },
+      {
+        "name": "Rice Grains",
+        "key": "MATERIAL:1:rice_grains",
+        "total": 1020,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Pig's Remains",
+        "key": "INGREDIENT:0:pig_s_remains",
+        "total": 1224,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-90",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 90,
+    "end": 100,
+    "crafts": 350,
+    "materials": [
+      {
+        "name": "Molten Meat",
+        "key": "MATERIAL:1:molten_meat",
+        "total": 4200,
+        "perCraft": 12
+      },
+      {
+        "name": "Sorghum Grains",
+        "key": "MATERIAL:1:sorghum_grains",
+        "total": 2100,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Perkish Potato",
+        "key": "INGREDIENT:0:perkish_potato",
+        "total": 1104,
+        "perCraft": 6
+      },
+      {
+        "name": "Manis Carapace",
+        "key": "INGREDIENT:0:manis_carapace",
+        "total": 996,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-100",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 100,
+    "end": 103,
+    "crafts": 134,
+    "materials": [
+      {
+        "name": "Starfish Meat",
+        "key": "MATERIAL:1:starfish_meat",
+        "total": 1608,
+        "perCraft": 12
+      },
+      {
+        "name": "Hemp Grains",
+        "key": "MATERIAL:1:hemp_grains",
+        "total": 804,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Manis Carapace",
+        "key": "INGREDIENT:0:manis_carapace",
+        "total": 804,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "cooking-103",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 103,
+    "end": 105,
+    "crafts": 117,
+    "materials": [
+      {
+        "name": "Starfish Meat",
+        "key": "MATERIAL:1:starfish_meat",
+        "total": 1404,
+        "perCraft": 12
+      },
+      {
+        "name": "Hemp Grains",
+        "key": "MATERIAL:1:hemp_grains",
+        "total": 702,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Manis Carapace",
+        "key": "INGREDIENT:0:manis_carapace",
+        "total": 702,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "cooking-105",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 105,
+    "end": 110,
+    "crafts": 433,
+    "materials": [
+      {
+        "name": "Dernic Meat",
+        "key": "MATERIAL:1:dernic_meat",
+        "total": 5196,
+        "perCraft": 12
+      },
+      {
+        "name": "Dernic Grains",
+        "key": "MATERIAL:1:dernic_grains",
+        "total": 2598,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Manis Carapace",
+        "key": "INGREDIENT:0:manis_carapace",
+        "total": 2598,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "cooking-110",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 110,
+    "end": 115,
+    "crafts": 746,
+    "materials": [
+      {
+        "name": "Sturgeon Meat",
+        "key": "MATERIAL:1:sturgeon_meat",
+        "total": 10444,
+        "perCraft": 14
+      },
+      {
+        "name": "Jute Grains",
+        "key": "MATERIAL:1:jute_grains",
+        "total": 5222,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Manis Carapace",
+        "key": "INGREDIENT:0:manis_carapace",
+        "total": 4476,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "cooking-115",
+    "profession": "Cooking",
+    "recipe": "Food",
+    "start": 115,
+    "end": 117,
+    "crafts": 432,
+    "materials": [
+      {
+        "name": "Mahseer Meat",
+        "key": "MATERIAL:1:mahseer_meat",
+        "total": 6048,
+        "perCraft": 14
+      },
+      {
+        "name": "Heather Grains",
+        "key": "MATERIAL:1:heather_grains",
+        "total": 3024,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Manis Carapace",
+        "key": "INGREDIENT:0:manis_carapace",
+        "total": 2592,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "alchemism-1",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 1,
+    "end": 10,
+    "crafts": 3,
+    "materials": [
+      {
+        "name": "Wheat Grains",
+        "key": "MATERIAL:1:wheat_grains",
+        "total": 6,
+        "perCraft": 2
+      },
+      {
+        "name": "Gudgeon Oil",
+        "key": "MATERIAL:1:gudgeon_oil",
+        "total": 3,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Red Mushroom",
+        "key": "INGREDIENT:0:red_mushroom",
+        "total": 18,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-10",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 10,
+    "end": 20,
+    "crafts": 6,
+    "materials": [
+      {
+        "name": "Barley Grains",
+        "key": "MATERIAL:1:barley_grains",
+        "total": 24,
+        "perCraft": 4
+      },
+      {
+        "name": "Trout Oil",
+        "key": "MATERIAL:1:trout_oil",
+        "total": 12,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Red Mushroom",
+        "key": "INGREDIENT:0:red_mushroom",
+        "total": 6,
+        "perCraft": 6
+      },
+      {
+        "name": "Pigman Meat",
+        "key": "INGREDIENT:0:pigman_meat",
+        "total": 30,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-20",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 20,
+    "end": 30,
+    "crafts": 8,
+    "materials": [
+      {
+        "name": "Oat Grains",
+        "key": "MATERIAL:1:oat_grains",
+        "total": 32,
+        "perCraft": 4
+      },
+      {
+        "name": "Salmon Oil",
+        "key": "MATERIAL:1:salmon_oil",
+        "total": 16,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Pigman Meat",
+        "key": "INGREDIENT:0:pigman_meat",
+        "total": 24,
+        "perCraft": 6
+      },
+      {
+        "name": "Blaze Powder",
+        "key": "INGREDIENT:0:blaze_powder",
+        "total": 24,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-30",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 30,
+    "end": 40,
+    "crafts": 11,
+    "materials": [
+      {
+        "name": "Malt Grains",
+        "key": "MATERIAL:1:malt_grains",
+        "total": 66,
+        "perCraft": 6
+      },
+      {
+        "name": "Carp Oil",
+        "key": "MATERIAL:1:carp_oil",
+        "total": 33,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Blaze Powder",
+        "key": "INGREDIENT:0:blaze_powder",
+        "total": 42,
+        "perCraft": 6
+      },
+      {
+        "name": "Gunpowder",
+        "key": "INGREDIENT:0:gunpowder",
+        "total": 24,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-40",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 40,
+    "end": 50,
+    "crafts": 17,
+    "materials": [
+      {
+        "name": "Hops Grains",
+        "key": "MATERIAL:1:hops_grains",
+        "total": 102,
+        "perCraft": 6
+      },
+      {
+        "name": "Icefish Oil",
+        "key": "MATERIAL:1:icefish_oil",
+        "total": 51,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gunpowder",
+        "key": "INGREDIENT:0:gunpowder",
+        "total": 102,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-50",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 50,
+    "end": 60,
+    "crafts": 34,
+    "materials": [
+      {
+        "name": "Rye Grains",
+        "key": "MATERIAL:1:rye_grains",
+        "total": 272,
+        "perCraft": 8
+      },
+      {
+        "name": "Piranha Oil",
+        "key": "MATERIAL:1:piranha_oil",
+        "total": 136,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Torn Skin",
+        "key": "INGREDIENT:0:torn_skin",
+        "total": 144,
+        "perCraft": 6
+      },
+      {
+        "name": "Naga Tail",
+        "key": "INGREDIENT:0:naga_tail",
+        "total": 60,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-60",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 60,
+    "end": 70,
+    "crafts": 64,
+    "materials": [
+      {
+        "name": "Millet Grains",
+        "key": "MATERIAL:1:millet_grains",
+        "total": 512,
+        "perCraft": 8
+      },
+      {
+        "name": "Koi Oil",
+        "key": "MATERIAL:1:koi_oil",
+        "total": 256,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Naga Tail",
+        "key": "INGREDIENT:0:naga_tail",
+        "total": 384,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-70",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 70,
+    "end": 80,
+    "crafts": 88,
+    "materials": [
+      {
+        "name": "Decay Grains",
+        "key": "MATERIAL:1:decay_grains",
+        "total": 880,
+        "perCraft": 10
+      },
+      {
+        "name": "Gylia Oil",
+        "key": "MATERIAL:1:gylia_oil",
+        "total": 440,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Naga Tail",
+        "key": "INGREDIENT:0:naga_tail",
+        "total": 120,
+        "perCraft": 6
+      },
+      {
+        "name": "Myconid Spores",
+        "key": "INGREDIENT:0:myconid_spores",
+        "total": 318,
+        "perCraft": 6
+      },
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 90,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-80",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 80,
+    "end": 90,
+    "crafts": 200,
+    "materials": [
+      {
+        "name": "Rice Grains",
+        "key": "MATERIAL:1:rice_grains",
+        "total": 2000,
+        "perCraft": 10
+      },
+      {
+        "name": "Bass Oil",
+        "key": "MATERIAL:1:bass_oil",
+        "total": 1000,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 1200,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-90",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 90,
+    "end": 100,
+    "crafts": 398,
+    "materials": [
+      {
+        "name": "Sorghum Grains",
+        "key": "MATERIAL:1:sorghum_grains",
+        "total": 4776,
+        "perCraft": 12
+      },
+      {
+        "name": "Molten Oil",
+        "key": "MATERIAL:1:molten_oil",
+        "total": 2388,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 2388,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-100",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 100,
+    "end": 103,
+    "crafts": 150,
+    "materials": [
+      {
+        "name": "Hemp Grains",
+        "key": "MATERIAL:1:hemp_grains",
+        "total": 1800,
+        "perCraft": 12
+      },
+      {
+        "name": "Starfish Oil",
+        "key": "MATERIAL:1:starfish_oil",
+        "total": 900,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Royal Bug's Blood",
+        "key": "INGREDIENT:0:royal_bug_s_blood",
+        "total": 900,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "alchemism-103",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 103,
+    "end": 105,
+    "crafts": 131,
+    "materials": [
+      {
+        "name": "Hemp Grains",
+        "key": "MATERIAL:1:hemp_grains",
+        "total": 1572,
+        "perCraft": 12
+      },
+      {
+        "name": "Starfish Oil",
+        "key": "MATERIAL:1:starfish_oil",
+        "total": 786,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ominous Pearl",
+        "key": "INGREDIENT:0:ominous_pearl",
+        "total": 786,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "alchemism-105",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 105,
+    "end": 110,
+    "crafts": 485,
+    "materials": [
+      {
+        "name": "Dernic Grains",
+        "key": "MATERIAL:1:dernic_grains",
+        "total": 5820,
+        "perCraft": 12
+      },
+      {
+        "name": "Dernic Oil",
+        "key": "MATERIAL:1:dernic_oil",
+        "total": 2910,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ominous Pearl",
+        "key": "INGREDIENT:0:ominous_pearl",
+        "total": 2910,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "alchemism-110",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 110,
+    "end": 115,
+    "crafts": 835,
+    "materials": [
+      {
+        "name": "Jute Grains",
+        "key": "MATERIAL:1:jute_grains",
+        "total": 11690,
+        "perCraft": 14
+      },
+      {
+        "name": "Sturgeon Oil",
+        "key": "MATERIAL:1:sturgeon_oil",
+        "total": 5845,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ominous Pearl",
+        "key": "INGREDIENT:0:ominous_pearl",
+        "total": 5010,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "alchemism-115",
+    "profession": "Alchemism",
+    "recipe": "Potion",
+    "start": 115,
+    "end": 117,
+    "crafts": 484,
+    "materials": [
+      {
+        "name": "Heather Grains",
+        "key": "MATERIAL:1:heather_grains",
+        "total": 6776,
+        "perCraft": 14
+      },
+      {
+        "name": "Mahseer Oil",
+        "key": "MATERIAL:1:mahseer_oil",
+        "total": 3388,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Ominous Pearl",
+        "key": "INGREDIENT:0:ominous_pearl",
+        "total": 2904,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "weaponsmithing-1",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 1,
+    "end": 10,
+    "crafts": 3,
+    "materials": [
+      {
+        "name": "Oak Wood",
+        "key": "MATERIAL:1:oak_wood",
+        "total": 6,
+        "perCraft": 2
+      },
+      {
+        "name": "Copper Ingot",
+        "key": "MATERIAL:1:copper_ingot",
+        "total": 3,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Rotten Flesh",
+        "key": "INGREDIENT:0:rotten_flesh",
+        "total": 18,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-10",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 10,
+    "end": 20,
+    "crafts": 6,
+    "materials": [
+      {
+        "name": "Birch Wood",
+        "key": "MATERIAL:1:birch_wood",
+        "total": 24,
+        "perCraft": 4
+      },
+      {
+        "name": "Granite Ingot",
+        "key": "MATERIAL:1:granite_ingot",
+        "total": 12,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Rotten Flesh",
+        "key": "INGREDIENT:0:rotten_flesh",
+        "total": 36,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-20",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 20,
+    "end": 30,
+    "crafts": 7,
+    "materials": [
+      {
+        "name": "Willow Wood",
+        "key": "MATERIAL:1:willow_wood",
+        "total": 28,
+        "perCraft": 4
+      },
+      {
+        "name": "Gold Ingot",
+        "key": "MATERIAL:1:gold_ingot",
+        "total": 14,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Waterlogged Branch",
+        "key": "INGREDIENT:0:waterlogged_branch",
+        "total": 42,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-30",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 30,
+    "end": 40,
+    "crafts": 12,
+    "materials": [
+      {
+        "name": "Acacia Wood",
+        "key": "MATERIAL:1:acacia_wood",
+        "total": 72,
+        "perCraft": 6
+      },
+      {
+        "name": "Sandstone Ingot",
+        "key": "MATERIAL:1:sandstone_ingot",
+        "total": 36,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Waterlogged Branch",
+        "key": "INGREDIENT:0:waterlogged_branch",
+        "total": 12,
+        "perCraft": 6
+      },
+      {
+        "name": "Gritty Rocks",
+        "key": "INGREDIENT:0:gritty_rocks",
+        "total": 60,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-40",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 40,
+    "end": 50,
+    "crafts": 19,
+    "materials": [
+      {
+        "name": "Spruce Wood",
+        "key": "MATERIAL:1:spruce_wood",
+        "total": 114,
+        "perCraft": 6
+      },
+      {
+        "name": "Iron Ingot",
+        "key": "MATERIAL:1:iron_ingot",
+        "total": 57,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gritty Rocks",
+        "key": "INGREDIENT:0:gritty_rocks",
+        "total": 6,
+        "perCraft": 6
+      },
+      {
+        "name": "Wolf Fang",
+        "key": "INGREDIENT:0:wolf_fang",
+        "total": 108,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-50",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 50,
+    "end": 60,
+    "crafts": 34,
+    "materials": [
+      {
+        "name": "Jungle Wood",
+        "key": "MATERIAL:1:jungle_wood",
+        "total": 272,
+        "perCraft": 8
+      },
+      {
+        "name": "Silver Ingot",
+        "key": "MATERIAL:1:silver_ingot",
+        "total": 136,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wolf Fang",
+        "key": "INGREDIENT:0:wolf_fang",
+        "total": 60,
+        "perCraft": 6
+      },
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 144,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-60",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 60,
+    "end": 70,
+    "crafts": 64,
+    "materials": [
+      {
+        "name": "Dark Wood",
+        "key": "MATERIAL:1:dark_wood",
+        "total": 512,
+        "perCraft": 8
+      },
+      {
+        "name": "Cobalt Ingot",
+        "key": "MATERIAL:1:cobalt_ingot",
+        "total": 256,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 384,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-70",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 70,
+    "end": 80,
+    "crafts": 112,
+    "materials": [
+      {
+        "name": "Light Wood",
+        "key": "MATERIAL:1:light_wood",
+        "total": 1120,
+        "perCraft": 10
+      },
+      {
+        "name": "Kanderstone Ingot",
+        "key": "MATERIAL:1:kanderstone_ingot",
+        "total": 560,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 216,
+        "perCraft": 6
+      },
+      {
+        "name": "Gollier Iron",
+        "key": "INGREDIENT:0:gollier_iron",
+        "total": 456,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-80",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 80,
+    "end": 90,
+    "crafts": 200,
+    "materials": [
+      {
+        "name": "Pine Wood",
+        "key": "MATERIAL:1:pine_wood",
+        "total": 2000,
+        "perCraft": 10
+      },
+      {
+        "name": "Diamond Ingot",
+        "key": "MATERIAL:1:diamond_ingot",
+        "total": 1000,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gollier Iron",
+        "key": "INGREDIENT:0:gollier_iron",
+        "total": 1200,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-90",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 90,
+    "end": 100,
+    "crafts": 402,
+    "materials": [
+      {
+        "name": "Avo Wood",
+        "key": "MATERIAL:1:avo_wood",
+        "total": 4824,
+        "perCraft": 12
+      },
+      {
+        "name": "Molten Ingot",
+        "key": "MATERIAL:1:molten_ingot",
+        "total": 2412,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gollier Iron",
+        "key": "INGREDIENT:0:gollier_iron",
+        "total": 2412,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-100",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 100,
+    "end": 103,
+    "crafts": 152,
+    "materials": [
+      {
+        "name": "Sky Wood",
+        "key": "MATERIAL:1:sky_wood",
+        "total": 1824,
+        "perCraft": 12
+      },
+      {
+        "name": "Voidstone Ingot",
+        "key": "MATERIAL:1:voidstone_ingot",
+        "total": 912,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gollier Iron",
+        "key": "INGREDIENT:0:gollier_iron",
+        "total": 912,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "weaponsmithing-103",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 103,
+    "end": 105,
+    "crafts": 133,
+    "materials": [
+      {
+        "name": "Sky Wood",
+        "key": "MATERIAL:1:sky_wood",
+        "total": 1596,
+        "perCraft": 12
+      },
+      {
+        "name": "Voidstone Ingot",
+        "key": "MATERIAL:1:voidstone_ingot",
+        "total": 798,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 798,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "weaponsmithing-105",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 105,
+    "end": 110,
+    "crafts": 491,
+    "materials": [
+      {
+        "name": "Dernic Wood",
+        "key": "MATERIAL:1:dernic_wood",
+        "total": 5892,
+        "perCraft": 12
+      },
+      {
+        "name": "Dernic Ingot",
+        "key": "MATERIAL:1:dernic_ingot",
+        "total": 2946,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 2946,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "weaponsmithing-110",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 110,
+    "end": 115,
+    "crafts": 846,
+    "materials": [
+      {
+        "name": "Maple Wood",
+        "key": "MATERIAL:1:maple_wood",
+        "total": 11844,
+        "perCraft": 14
+      },
+      {
+        "name": "Titanium Ingot",
+        "key": "MATERIAL:1:titanium_ingot",
+        "total": 5922,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 5076,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "weaponsmithing-115",
+    "profession": "Weaponsmithing",
+    "recipe": "Spear",
+    "start": 115,
+    "end": 117,
+    "crafts": 490,
+    "materials": [
+      {
+        "name": "Redwood Wood",
+        "key": "MATERIAL:1:redwood_wood",
+        "total": 6860,
+        "perCraft": 14
+      },
+      {
+        "name": "Cinnabar Ingot",
+        "key": "MATERIAL:1:cinnabar_ingot",
+        "total": 3430,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 2940,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "armouring-1",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 1,
+    "end": 10,
+    "crafts": 3,
+    "materials": [
+      {
+        "name": "Oak Paper",
+        "key": "MATERIAL:1:oak_paper",
+        "total": 6,
+        "perCraft": 2
+      },
+      {
+        "name": "Copper Ingot",
+        "key": "MATERIAL:1:copper_ingot",
+        "total": 3,
+        "perCraft": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wool",
+        "key": "INGREDIENT:0:wool",
+        "total": 18,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-10",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 10,
+    "end": 20,
+    "crafts": 6,
+    "materials": [
+      {
+        "name": "Birch Paper",
+        "key": "MATERIAL:1:birch_paper",
+        "total": 24,
+        "perCraft": 4
+      },
+      {
+        "name": "Granite Ingot",
+        "key": "MATERIAL:1:granite_ingot",
+        "total": 12,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wool",
+        "key": "INGREDIENT:0:wool",
+        "total": 36,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-20",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 20,
+    "end": 30,
+    "crafts": 9,
+    "materials": [
+      {
+        "name": "Willow Paper",
+        "key": "MATERIAL:1:willow_paper",
+        "total": 36,
+        "perCraft": 4
+      },
+      {
+        "name": "Gold Ingot",
+        "key": "MATERIAL:1:gold_ingot",
+        "total": 18,
+        "perCraft": 2
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Wool",
+        "key": "INGREDIENT:0:wool",
+        "total": 6,
+        "perCraft": 6
+      },
+      {
+        "name": "Bone Meal",
+        "key": "INGREDIENT:0:bone_meal",
+        "total": 48,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-30",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 30,
+    "end": 40,
+    "crafts": 11,
+    "materials": [
+      {
+        "name": "Acacia Paper",
+        "key": "MATERIAL:1:acacia_paper",
+        "total": 66,
+        "perCraft": 6
+      },
+      {
+        "name": "Sandstone Ingot",
+        "key": "MATERIAL:1:sandstone_ingot",
+        "total": 33,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Cracked Skin",
+        "key": "INGREDIENT:0:cracked_skin",
+        "total": 66,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-40",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 40,
+    "end": 50,
+    "crafts": 23,
+    "materials": [
+      {
+        "name": "Spruce Paper",
+        "key": "MATERIAL:1:spruce_paper",
+        "total": 138,
+        "perCraft": 6
+      },
+      {
+        "name": "Iron Ingot",
+        "key": "MATERIAL:1:iron_ingot",
+        "total": 69,
+        "perCraft": 3
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Cracked Skin",
+        "key": "INGREDIENT:0:cracked_skin",
+        "total": 138,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-50",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 50,
+    "end": 60,
+    "crafts": 40,
+    "materials": [
+      {
+        "name": "Jungle Paper",
+        "key": "MATERIAL:1:jungle_paper",
+        "total": 320,
+        "perCraft": 8
+      },
+      {
+        "name": "Silver Ingot",
+        "key": "MATERIAL:1:silver_ingot",
+        "total": 160,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Cracked Skin",
+        "key": "INGREDIENT:0:cracked_skin",
+        "total": 84,
+        "perCraft": 6
+      },
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 156,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-60",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 60,
+    "end": 70,
+    "crafts": 64,
+    "materials": [
+      {
+        "name": "Dark Paper",
+        "key": "MATERIAL:1:dark_paper",
+        "total": 512,
+        "perCraft": 8
+      },
+      {
+        "name": "Cobalt Ingot",
+        "key": "MATERIAL:1:cobalt_ingot",
+        "total": 256,
+        "perCraft": 4
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Zombie Eye",
+        "key": "INGREDIENT:0:zombie_eye",
+        "total": 384,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-70",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 70,
+    "end": 80,
+    "crafts": 92,
+    "materials": [
+      {
+        "name": "Light Paper",
+        "key": "MATERIAL:1:light_paper",
+        "total": 920,
+        "perCraft": 10
+      },
+      {
+        "name": "Kanderstone Ingot",
+        "key": "MATERIAL:1:kanderstone_ingot",
+        "total": 460,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Elemental Crystal",
+        "key": "INGREDIENT:0:elemental_crystal",
+        "total": 168,
+        "perCraft": 6
+      },
+      {
+        "name": "Gollier Iron",
+        "key": "INGREDIENT:0:gollier_iron",
+        "total": 240,
+        "perCraft": 6
+      },
+      {
+        "name": "Pig's Skull",
+        "key": "INGREDIENT:0:pig_s_skull",
+        "total": 144,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-80",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 80,
+    "end": 90,
+    "crafts": 170,
+    "materials": [
+      {
+        "name": "Pine Paper",
+        "key": "MATERIAL:1:pine_paper",
+        "total": 1700,
+        "perCraft": 10
+      },
+      {
+        "name": "Diamond Ingot",
+        "key": "MATERIAL:1:diamond_ingot",
+        "total": 850,
+        "perCraft": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Pig's Skull",
+        "key": "INGREDIENT:0:pig_s_skull",
+        "total": 492,
+        "perCraft": 6
+      },
+      {
+        "name": "Robot Antenna",
+        "key": "INGREDIENT:0:robot_antenna",
+        "total": 528,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-90",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 90,
+    "end": 100,
+    "crafts": 340,
+    "materials": [
+      {
+        "name": "Avo Paper",
+        "key": "MATERIAL:1:avo_paper",
+        "total": 4080,
+        "perCraft": 12
+      },
+      {
+        "name": "Molten Ingot",
+        "key": "MATERIAL:1:molten_ingot",
+        "total": 2040,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Turtle Shell",
+        "key": "INGREDIENT:0:turtle_shell",
+        "total": 1968,
+        "perCraft": 6
+      },
+      {
+        "name": "Stone Plating",
+        "key": "INGREDIENT:0:stone_plating",
+        "total": 72,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-100",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 100,
+    "end": 103,
+    "crafts": 154,
+    "materials": [
+      {
+        "name": "Sky Paper",
+        "key": "MATERIAL:1:sky_paper",
+        "total": 1848,
+        "perCraft": 12
+      },
+      {
+        "name": "Voidstone Ingot",
+        "key": "MATERIAL:1:voidstone_ingot",
+        "total": 924,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Gollier Iron",
+        "key": "INGREDIENT:0:gollier_iron",
+        "total": 924,
+        "perCraft": 6
+      }
+    ],
+    "estimated": false
+  },
+  {
+    "id": "armouring-103",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 103,
+    "end": 105,
+    "crafts": 135,
+    "materials": [
+      {
+        "name": "Sky Paper",
+        "key": "MATERIAL:1:sky_paper",
+        "total": 1620,
+        "perCraft": 12
+      },
+      {
+        "name": "Voidstone Ingot",
+        "key": "MATERIAL:1:voidstone_ingot",
+        "total": 810,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 810,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "armouring-105",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 105,
+    "end": 110,
+    "crafts": 498,
+    "materials": [
+      {
+        "name": "Dernic Paper",
+        "key": "MATERIAL:1:dernic_paper",
+        "total": 5976,
+        "perCraft": 12
+      },
+      {
+        "name": "Dernic Ingot",
+        "key": "MATERIAL:1:dernic_ingot",
+        "total": 2988,
+        "perCraft": 6
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 2988,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "armouring-110",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 110,
+    "end": 115,
+    "crafts": 857,
+    "materials": [
+      {
+        "name": "Maple Paper",
+        "key": "MATERIAL:1:maple_paper",
+        "total": 11998,
+        "perCraft": 14
+      },
+      {
+        "name": "Titanium Ingot",
+        "key": "MATERIAL:1:titanium_ingot",
+        "total": 5999,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 5142,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  },
+  {
+    "id": "armouring-115",
+    "profession": "Armouring",
+    "recipe": "Helmet",
+    "start": 115,
+    "end": 117,
+    "crafts": 497,
+    "materials": [
+      {
+        "name": "Redwood Paper",
+        "key": "MATERIAL:1:redwood_paper",
+        "total": 6958,
+        "perCraft": 14
+      },
+      {
+        "name": "Cinnabar Ingot",
+        "key": "MATERIAL:1:cinnabar_ingot",
+        "total": 3479,
+        "perCraft": 7
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "Forgotten Pickaxe",
+        "key": "INGREDIENT:0:forgotten_pickaxe",
+        "total": 2982,
+        "perCraft": 6
+      }
+    ],
+    "estimated": true
+  }
+]

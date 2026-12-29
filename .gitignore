@@ -1,0 +1,19 @@
+# Local-only credentials, configs, state and updater installations
+.wynn-updater/
+background-media.json
+stack-sizes.json
+state.json
+launch-options.json
+*.token
+*.key
+*.pem
+.env
+.env.*
+api-token.json
+# Build and Python artifacts
+dist/
+__pycache__/
+*.py[cod]
+.sync-countdown-backup-*
+*.log
+.DS_Store

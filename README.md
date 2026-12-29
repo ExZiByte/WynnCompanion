@@ -1,0 +1,181 @@
+# Wynn Companion
+
+Local browser dashboard for Wynncraft crafting, materials, account planning and
+character completion. The existing Minecraft companion bridge is unchanged.
+
+Current version: see [VERSION](VERSION).
+
+## Jersey: one command
+
+For Linux/PrismLauncher, Python 3.10+ and Bash are sufficient. You do not
+need Git, Node.js, Java development tools, GitHub CLI, or a Python package
+installer on the dashboard computer.
+
+1. Stop the old dashboard with Ctrl+C. Leave Minecraft running.
+2. Extract the separate **Updater Bootstrap ZIP** into the current dashboard
+   directory, beside `server.py` and `completion_tracker.py`. Merge, don't
+   delete or replace the old installation or its configuration.
+3. Once the owner publishes a release, run:
+
+   ```bash
+   bash run-wynn.sh --repo OWNER/wynn-companion
+   ```
+
+   Substitute the actual GitHub owner/repository. For every future update,
+   simply run:
+
+   ```bash
+   bash run-wynn.sh
+   ```
+
+4. Visit the existing browser dashboard (default http://127.0.0.1:8765).
+   Hard refresh if necessary. Ctrl+C stops the dashboard.
+
+Preserve any custom `--port 8765`, `--state /path/to/state.json` or
+`--instance /path/to/instance` options each time you run the script. The
+standard state file, shopping plans, character progress and game connector
+remain in their existing locations. The two local settings files
+`stack-sizes.json` and `background-media.json` remain in the original
+dashboard directory, separate from the released code.
+
+The launcher checks at startup only. No background updater, no automatic
+restarts, and no Minecraft restart. The game mod is not auto-installed or
+replaced. There is no new Wynncraft API auth feature in this update.
+
+### Private repository (optional)
+
+The repository owner must give the user read access. Create a fine-grained
+GitHub personal access token restricted to this repository with Contents:
+Read-only. Save it using a hidden prompt, not as a CLI argument:
+
+```bash
+bash run-wynn.sh --repo OWNER/wynn-companion --set-token
+```
+
+The token is stored with mode 0600 inside the local updater directory, never
+in browser code or the published release. Or set `WYNN_GITHUB_TOKEN` in the
+local shell environment. This is a GitHub token, **not** the Wynncraft API
+credential. Public repositories need no GitHub token.
+
+### Recovery commands
+
+```bash
+bash run-wynn.sh --offline       # no remote check; start installed version
+bash run-wynn.sh --check-only    # check and install, but don't start server
+bash run-wynn.sh --rollback      # switch to prior version, hold updates, start
+bash run-wynn.sh --resume        # clear rollback hold, check, start
+bash run-wynn.sh --clear-token   # erase locally saved GitHub token
+```
+
+The launcher downloads only stable, published releases from the configured
+GitHub repository; checks the ZIP against its SHA-256 asset and, when present,
+GitHub's reported asset digest; validates archive paths and version; and checks
+that the new dashboard can import and initialize its CLI. Only then does it
+switch the active version pointer. Previous releases remain available. If
+GitHub is down or a download fails, the installed version starts instead.
+A newly activated release that exits with an error in its first eight seconds
+triggers a rollback to the previous working version if available. If the
+old version has no installed predecessor, the original legacy dashboard is
+the rollback target.
+
+The existing dashboard state is backed up before activation (when present).
+For a custom state location, pass the same `--state` option. The updater
+does not automatically restore an old **data** backup, because that could
+erase newer progress. Future changes must preserve state compatibility or
+provide an explicit migration. Backups, releases, saved repository config,
+and the update pointer are in `.wynn-updater/`. Do not publish that folder.
+A local process lock prevents two sessions launched through the same updater.
+
+The SHA-256 file protects against corrupt/incomplete downloads. It is not
+an independent signature. Only configure a repository you trust to publish
+executable code. The stable launcher itself is not overwritten by a dashboard
+release; replacement of the bootstrap is needed if its update protocol changes.
+
+## Repository owner: initial setup
+
+1. Create an empty GitHub repository (for example `wynn-companion`). Public
+   makes downloads easiest; private is supported as above. Do not upload
+   anyone's existing installed dashboard folder, credentials, state or configs.
+2. Extract the **Repository ZIP**. The directory shown here should be the
+   repository root: `VERSION`, `server.py`, `web/`, `tests/`,
+   `scripts/` and **`.github/workflows/ci-release.yml`**.
+3. Ensure GitHub Actions is enabled under **Settings → Actions → General**.
+   The workflow gives only the release job `contents: write` permission;
+   organization/repository policy must permit that release job to publish.
+4. From the extracted repository root, using Git with your authenticated
+   GitHub account, run:
+
+   ```bash
+   git init -b main
+   git add .
+   git commit -m "Wynn Companion update pipeline"
+   git remote add origin https://github.com/OWNER/wynn-companion.git
+   git push -u origin main
+   ```
+
+   Replace OWNER and repository name. The repository must be empty for this
+   exact sequence. With GitHub Desktop, publish the repository and use a
+   local terminal to create/push the same tag. Ensure hidden `.github/`
+   and `.gitignore` are included.
+
+5. In GitHub, open **Actions → Wynn Companion CI and release → Run workflow**.
+   Select the `main` branch, check **publish**, and click **Run workflow**.
+   The workflow tests the code, packages it, creates the version tag and
+   publishes GitHub Release `v0.3.1`. Alternatively, publish from a terminal
+   with `git tag v0.3.1 && git push origin v0.3.1`.
+   A failed test prevents publication.
+6. Verify the Release contains the dashboard ZIP, matching SHA-256 file and
+   updater bootstrap ZIP. Tell Jersey the repository name and give him
+   the small bootstrap ZIP once (or have him download it from the release).
+
+### Publishing a future update
+
+Work in this consolidated source tree—not in an old patch ZIP. Preserve
+the active entry point `completion_tracker.py`, config directory behavior,
+existing state compatibility, and release package format.
+
+- Add features/tests.
+- Change `VERSION` to the new number (for example `0.3.2`).
+- Commit/push on main; CI tests the changes.
+- Use the **Run workflow → publish** button on main, or tag the tested
+  commit and push the tag:
+
+  ```bash
+  git add .
+  git commit -m "Add new feature"
+  git push
+  git tag v0.3.2
+  git push origin v0.3.2
+  ```
+
+- Verify that the tagged workflow succeeds and the release lists both
+  assets. Never edit an already published version; make a new version.
+- Tell Jersey to close the old terminal and run `bash run-wynn.sh`.
+
+Branch pushes run CI but **do not deploy**. A manual publish run on main or
+a pushed version tag matching VERSION requests publication of a stable release. The runner does not
+need a personal token; its job-scoped GitHub token handles publication.
+The releases are intended for use on demand rather than silent updates
+during a game.
+
+## Developer tests and packaging
+
+From the repository root:
+
+```bash
+python3 -m unittest discover -s tests -v
+for test in tests/*.js; do node "$test"; done
+python3 scripts/build_release.py --tag "v$(cat VERSION)"
+(cd dist && sha256sum -c *.sha256)
+```
+
+The release consists only of dashboard code and bundled plan/static data.
+The developer repository includes tests, pipeline, and the bootstrap
+source. The game bridge can be versioned in a separate future release
+pipeline, since Java/Fabric updates require a Minecraft restart.
+
+For a developer local run without contacting GitHub:
+
+```bash
+python3 completion_tracker.py --no-browser
+```

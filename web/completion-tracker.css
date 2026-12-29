@@ -1,0 +1,28 @@
+.wct-select{display:flex;flex-direction:column;gap:5px;min-width:235px;max-width:100%}
+.wct-select label{font-size:12px;font-weight:650;color:var(--muted)}
+.wct-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wct-stats .stat strong{white-space:normal;overflow-wrap:anywhere}
+.wct-quest-head input{width:min(270px,100%);min-width:0}
+.wct-quest-progress{padding:16px 18px;border-bottom:1px solid var(--border)}
+.wct-quest-progress>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.wct-quest-progress strong{font-size:18px;color:var(--accent)}
+.wct-quest-progress span,.wct-quest-progress small{font-size:12px;color:var(--muted)}
+.wct-quest-progress small{display:block;margin-top:8px}
+.wct-quests{max-height:430px;overflow:auto}
+.wct-quests ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0}
+.wct-quests li{display:flex;align-items:baseline;gap:10px;padding:10px 18px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.wct-quests li>span{color:var(--accent);font-weight:700;flex-shrink:0}
+.wct-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
+.wct-details .list-panel{margin:0 0 16px}
+.wct-trials{grid-column:1/-1}
+.wct-overflow{overflow:auto}
+.wct table{width:100%;border-collapse:collapse;font-size:13px}
+.wct th,.wct td{text-align:right;padding:10px 16px;border-bottom:1px solid var(--border);white-space:nowrap}
+.wct th{color:var(--muted);font-weight:650;background:var(--panel2);font-size:12px}
+.wct th:first-child,.wct td:first-child{text-align:left;white-space:normal;min-width:130px}
+.wct tbody tr:last-child td{border-bottom:0}
+.wct tbody tr:hover,.wct-chosen{background:var(--panel2)}
+.wct-character-link{border:0;color:var(--accent);background:none;text-align:left;padding:0;font-weight:650}
+.wct-character-link:hover{text-decoration:underline}
+@media(max-width:900px){.wct-details{grid-template-columns:1fr;gap:0}.wct-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wct-quests ul{grid-template-columns:1fr}}
+@media(max-width:620px){.wct-select{min-width:0;width:100%}.wct-quest-head{flex-direction:column;align-items:stretch}.wct-quest-head input{width:100%}.wct th,.wct td{padding:8px 10px}}

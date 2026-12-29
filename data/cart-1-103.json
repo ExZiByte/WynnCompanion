@@ -1,0 +1,1292 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "acacia_paper",
+      "displayName": "Acacia Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 120,
+      "speedAmount": 51
+    },
+    {
+      "id": "acacia_wood",
+      "displayName": "Acacia Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 156,
+      "speedAmount": 78
+    },
+    {
+      "id": "avo_paper",
+      "displayName": "Avo Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 6624,
+      "speedAmount": 3312
+    },
+    {
+      "id": "avo_wood",
+      "displayName": "Avo Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 9096,
+      "speedAmount": 4548
+    },
+    {
+      "id": "barley_grains",
+      "displayName": "Barley Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 34,
+      "speedAmount": 17
+    },
+    {
+      "id": "barley_string",
+      "displayName": "Barley String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 24,
+      "speedAmount": 12
+    },
+    {
+      "id": "bass_meat",
+      "displayName": "Bass Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2040,
+      "speedAmount": 1020
+    },
+    {
+      "id": "bass_oil",
+      "displayName": "Bass Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2780,
+      "speedAmount": 1112
+    },
+    {
+      "id": "birch_paper",
+      "displayName": "Birch Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 38,
+      "speedAmount": 19
+    },
+    {
+      "id": "birch_wood",
+      "displayName": "Birch Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 48,
+      "speedAmount": 24
+    },
+    {
+      "id": "carp_meat",
+      "displayName": "Carp Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 72,
+      "speedAmount": 36
+    },
+    {
+      "id": "carp_oil",
+      "displayName": "Carp Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 117,
+      "speedAmount": 39
+    },
+    {
+      "id": "cobalt_gem",
+      "displayName": "Cobalt Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 768,
+      "speedAmount": 384
+    },
+    {
+      "id": "cobalt_ingot",
+      "displayName": "Cobalt Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1024,
+      "speedAmount": 512
+    },
+    {
+      "id": "copper_gem",
+      "displayName": "Copper Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 9,
+      "speedAmount": 3
+    },
+    {
+      "id": "copper_ingot",
+      "displayName": "Copper Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 12,
+      "speedAmount": 9
+    },
+    {
+      "id": "dark_paper",
+      "displayName": "Dark Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 864,
+      "speedAmount": 432
+    },
+    {
+      "id": "dark_wood",
+      "displayName": "Dark Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1024,
+      "speedAmount": 512
+    },
+    {
+      "id": "decay_grains",
+      "displayName": "Decay Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1410,
+      "speedAmount": 652
+    },
+    {
+      "id": "decay_string",
+      "displayName": "Decay String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1170,
+      "speedAmount": 468
+    },
+    {
+      "id": "diamond_gem",
+      "displayName": "Diamond Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2040,
+      "speedAmount": 952
+    },
+    {
+      "id": "diamond_ingot",
+      "displayName": "Diamond Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 3710,
+      "speedAmount": 1670
+    },
+    {
+      "id": "gold_gem",
+      "displayName": "Gold Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 42,
+      "speedAmount": 21
+    },
+    {
+      "id": "gold_ingot",
+      "displayName": "Gold Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 60,
+      "speedAmount": 30
+    },
+    {
+      "id": "granite_gem",
+      "displayName": "Granite Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 30,
+      "speedAmount": 15
+    },
+    {
+      "id": "granite_ingot",
+      "displayName": "Granite Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 48,
+      "speedAmount": 24
+    },
+    {
+      "id": "gudgeon_meat",
+      "displayName": "Gudgeon Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 6,
+      "speedAmount": 3
+    },
+    {
+      "id": "gudgeon_oil",
+      "displayName": "Gudgeon Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 10,
+      "speedAmount": 10
+    },
+    {
+      "id": "gylia_meat",
+      "displayName": "Gylia Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1060,
+      "speedAmount": 530
+    },
+    {
+      "id": "gylia_oil",
+      "displayName": "Gylia Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1580,
+      "speedAmount": 632
+    },
+    {
+      "id": "hemp_grains",
+      "displayName": "Hemp Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2604,
+      "speedAmount": 1302
+    },
+    {
+      "id": "hemp_string",
+      "displayName": "Hemp String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1692,
+      "speedAmount": 846
+    },
+    {
+      "id": "hops_grains",
+      "displayName": "Hops Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 168,
+      "speedAmount": 73
+    },
+    {
+      "id": "hops_string",
+      "displayName": "Hops String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 129,
+      "speedAmount": 43
+    },
+    {
+      "id": "icefish_meat",
+      "displayName": "Icefish Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 132,
+      "speedAmount": 66
+    },
+    {
+      "id": "icefish_oil",
+      "displayName": "Icefish Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 186,
+      "speedAmount": 62
+    },
+    {
+      "id": "iron_gem",
+      "displayName": "Iron Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 180,
+      "speedAmount": 80
+    },
+    {
+      "id": "iron_ingot",
+      "displayName": "Iron Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 252,
+      "speedAmount": 105
+    },
+    {
+      "id": "jungle_paper",
+      "displayName": "Jungle Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 520,
+      "speedAmount": 260
+    },
+    {
+      "id": "jungle_wood",
+      "displayName": "Jungle Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 496,
+      "speedAmount": 248
+    },
+    {
+      "id": "kanderstone_gem",
+      "displayName": "Kanderstone Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1170,
+      "speedAmount": 546
+    },
+    {
+      "id": "kanderstone_ingot",
+      "displayName": "Kanderstone Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2220,
+      "speedAmount": 1008
+    },
+    {
+      "id": "koi_meat",
+      "displayName": "Koi Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 496,
+      "speedAmount": 248
+    },
+    {
+      "id": "koi_oil",
+      "displayName": "Koi Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 864,
+      "speedAmount": 432
+    },
+    {
+      "id": "light_paper",
+      "displayName": "Light Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1670,
+      "speedAmount": 760
+    },
+    {
+      "id": "light_wood",
+      "displayName": "Light Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2260,
+      "speedAmount": 1130
+    },
+    {
+      "id": "malt_grains",
+      "displayName": "Malt Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 102,
+      "speedAmount": 45
+    },
+    {
+      "id": "malt_string",
+      "displayName": "Malt String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 78,
+      "speedAmount": 26
+    },
+    {
+      "id": "millet_grains",
+      "displayName": "Millet Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 760,
+      "speedAmount": 380
+    },
+    {
+      "id": "millet_string",
+      "displayName": "Millet String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 512,
+      "speedAmount": 256
+    },
+    {
+      "id": "molten_gem",
+      "displayName": "Molten Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 4068,
+      "speedAmount": 2034
+    },
+    {
+      "id": "molten_ingot",
+      "displayName": "Molten Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 8676,
+      "speedAmount": 4338
+    },
+    {
+      "id": "molten_meat",
+      "displayName": "Molten Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 4200,
+      "speedAmount": 2100
+    },
+    {
+      "id": "molten_oil",
+      "displayName": "Molten Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 6288,
+      "speedAmount": 3144
+    },
+    {
+      "id": "oak_paper",
+      "displayName": "Oak Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 10,
+      "speedAmount": 7
+    },
+    {
+      "id": "oak_wood",
+      "displayName": "Oak Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 12,
+      "speedAmount": 6
+    },
+    {
+      "id": "oat_grains",
+      "displayName": "Oat Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 50,
+      "speedAmount": 25
+    },
+    {
+      "id": "oat_string",
+      "displayName": "Oat String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 28,
+      "speedAmount": 14
+    },
+    {
+      "id": "pine_paper",
+      "displayName": "Pine Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2800,
+      "speedAmount": 1290
+    },
+    {
+      "id": "pine_wood",
+      "displayName": "Pine Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 3920,
+      "speedAmount": 1960
+    },
+    {
+      "id": "piranha_meat",
+      "displayName": "Piranha Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 288,
+      "speedAmount": 144
+    },
+    {
+      "id": "piranha_oil",
+      "displayName": "Piranha Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 480,
+      "speedAmount": 240
+    },
+    {
+      "id": "rice_grains",
+      "displayName": "Rice Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 3020,
+      "speedAmount": 1408
+    },
+    {
+      "id": "rice_string",
+      "displayName": "Rice String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1890,
+      "speedAmount": 756
+    },
+    {
+      "id": "rye_grains",
+      "displayName": "Rye Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 416,
+      "speedAmount": 208
+    },
+    {
+      "id": "rye_string",
+      "displayName": "Rye String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 248,
+      "speedAmount": 124
+    },
+    {
+      "id": "salmon_meat",
+      "displayName": "Salmon Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 36,
+      "speedAmount": 18
+    },
+    {
+      "id": "salmon_oil",
+      "displayName": "Salmon Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 54,
+      "speedAmount": 27
+    },
+    {
+      "id": "sandstone_gem",
+      "displayName": "Sandstone Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 90,
+      "speedAmount": 40
+    },
+    {
+      "id": "sandstone_ingot",
+      "displayName": "Sandstone Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 141,
+      "speedAmount": 59
+    },
+    {
+      "id": "silver_gem",
+      "displayName": "Silver Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 432,
+      "speedAmount": 216
+    },
+    {
+      "id": "silver_ingot",
+      "displayName": "Silver Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 568,
+      "speedAmount": 284
+    },
+    {
+      "id": "sky_paper",
+      "displayName": "Sky Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2916,
+      "speedAmount": 1458
+    },
+    {
+      "id": "sky_wood",
+      "displayName": "Sky Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 3624,
+      "speedAmount": 1812
+    },
+    {
+      "id": "sorghum_grains",
+      "displayName": "Sorghum Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 6876,
+      "speedAmount": 3438
+    },
+    {
+      "id": "sorghum_string",
+      "displayName": "Sorghum String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 4248,
+      "speedAmount": 2124
+    },
+    {
+      "id": "spruce_paper",
+      "displayName": "Spruce Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 213,
+      "speedAmount": 94
+    },
+    {
+      "id": "spruce_wood",
+      "displayName": "Spruce Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 246,
+      "speedAmount": 123
+    },
+    {
+      "id": "starfish_meat",
+      "displayName": "Starfish Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1608,
+      "speedAmount": 804
+    },
+    {
+      "id": "starfish_oil",
+      "displayName": "Starfish Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 2472,
+      "speedAmount": 1236
+    },
+    {
+      "id": "trout_meat",
+      "displayName": "Trout Meat",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 20,
+      "speedAmount": 10
+    },
+    {
+      "id": "trout_oil",
+      "displayName": "Trout Oil",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 36,
+      "speedAmount": 18
+    },
+    {
+      "id": "voidstone_gem",
+      "displayName": "Voidstone Gem",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 1512,
+      "speedAmount": 756
+    },
+    {
+      "id": "voidstone_ingot",
+      "displayName": "Voidstone Ingot",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 3420,
+      "speedAmount": 1710
+    },
+    {
+      "id": "wheat_grains",
+      "displayName": "Wheat Grains",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 9,
+      "speedAmount": 6
+    },
+    {
+      "id": "wheat_string",
+      "displayName": "Wheat String",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 6,
+      "speedAmount": 6
+    },
+    {
+      "id": "willow_paper",
+      "displayName": "Willow Paper",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 60,
+      "speedAmount": 30
+    },
+    {
+      "id": "willow_wood",
+      "displayName": "Willow Wood",
+      "type": "MATERIAL",
+      "materialTier": 1,
+      "source": "Manual",
+      "requiredAmount": 56,
+      "speedAmount": 28
+    },
+    {
+      "id": "bandit_rations",
+      "displayName": "Bandit Rations",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 102,
+      "speedAmount": 102
+    },
+    {
+      "id": "blaze_powder",
+      "displayName": "Blaze Powder",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 180,
+      "speedAmount": 180
+    },
+    {
+      "id": "bone_ash",
+      "displayName": "Bone Ash",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 60,
+      "speedAmount": 60
+    },
+    {
+      "id": "bone_meal",
+      "displayName": "Bone Meal",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 84,
+      "speedAmount": 84
+    },
+    {
+      "id": "broken_antic_bead",
+      "displayName": "Broken Antic Bead",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 96,
+      "speedAmount": 96
+    },
+    {
+      "id": "coastal_sand",
+      "displayName": "Coastal Sand",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 12,
+      "speedAmount": 12
+    },
+    {
+      "id": "cracked_skin",
+      "displayName": "Cracked Skin",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 396,
+      "speedAmount": 396
+    },
+    {
+      "id": "earthly_aura",
+      "displayName": "Earthly Aura",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 468,
+      "speedAmount": 468
+    },
+    {
+      "id": "elemental_crystal",
+      "displayName": "Elemental Crystal",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 168,
+      "speedAmount": 168
+    },
+    {
+      "id": "fake_tooth",
+      "displayName": "Fake Tooth",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 366,
+      "speedAmount": 366
+    },
+    {
+      "id": "fiery_aura",
+      "displayName": "Fiery Aura",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 1248,
+      "speedAmount": 1248
+    },
+    {
+      "id": "forest_web",
+      "displayName": "Forest Web",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 174,
+      "speedAmount": 174
+    },
+    {
+      "id": "fresh_water",
+      "displayName": "Fresh Water",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 30,
+      "speedAmount": 30
+    },
+    {
+      "id": "gert_skin",
+      "displayName": "Gert Skin",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 1128,
+      "speedAmount": 1128
+    },
+    {
+      "id": "ghostly_essence",
+      "displayName": "Ghostly Essence",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 336,
+      "speedAmount": 336
+    },
+    {
+      "id": "ghostly_membrane",
+      "displayName": "Ghostly Membrane",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 1056,
+      "speedAmount": 1056
+    },
+    {
+      "id": "gold_bar",
+      "displayName": "Gold Bar",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 336,
+      "speedAmount": 336
+    },
+    {
+      "id": "gollier_iron",
+      "displayName": "Gollier Iron",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 6144,
+      "speedAmount": 6144
+    },
+    {
+      "id": "gritty_rocks",
+      "displayName": "Gritty Rocks",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 66,
+      "speedAmount": 66
+    },
+    {
+      "id": "gunpowder",
+      "displayName": "Gunpowder",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 258,
+      "speedAmount": 258
+    },
+    {
+      "id": "hunter_s_disguise",
+      "displayName": "Hunter's Disguise",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 168,
+      "speedAmount": 168
+    },
+    {
+      "id": "ivory_tusk",
+      "displayName": "Ivory Tusk",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 2220,
+      "speedAmount": 2220
+    },
+    {
+      "id": "leafy_stalk",
+      "displayName": "Leafy Stalk",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 36,
+      "speedAmount": 36
+    },
+    {
+      "id": "lizard_tail",
+      "displayName": "Lizard Tail",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 792,
+      "speedAmount": 792
+    },
+    {
+      "id": "lost_talisman",
+      "displayName": "Lost Talisman",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 60,
+      "speedAmount": 60
+    },
+    {
+      "id": "magic_feather",
+      "displayName": "Magic Feather",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 564,
+      "speedAmount": 564
+    },
+    {
+      "id": "manis_carapace",
+      "displayName": "Manis Carapace",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 1800,
+      "speedAmount": 1800
+    },
+    {
+      "id": "mashed_insect",
+      "displayName": "Mashed Insect",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 138,
+      "speedAmount": 138
+    },
+    {
+      "id": "myconid_spores",
+      "displayName": "Myconid Spores",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 318,
+      "speedAmount": 318
+    },
+    {
+      "id": "naga_tail",
+      "displayName": "Naga Tail",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 564,
+      "speedAmount": 564
+    },
+    {
+      "id": "orc_eye",
+      "displayName": "Orc Eye",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 204,
+      "speedAmount": 204
+    },
+    {
+      "id": "perkish_potato",
+      "displayName": "Perkish Potato",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 1104,
+      "speedAmount": 1104
+    },
+    {
+      "id": "pig_s_remains",
+      "displayName": "Pig's Remains",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 1296,
+      "speedAmount": 1296
+    },
+    {
+      "id": "pig_s_skull",
+      "displayName": "Pig's Skull",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 636,
+      "speedAmount": 636
+    },
+    {
+      "id": "pigman_meat",
+      "displayName": "Pigman Meat",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 132,
+      "speedAmount": 132
+    },
+    {
+      "id": "pillaged_fragment",
+      "displayName": "Pillaged Fragment",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 48,
+      "speedAmount": 48
+    },
+    {
+      "id": "potato",
+      "displayName": "Potato",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 24,
+      "speedAmount": 24
+    },
+    {
+      "id": "red_mushroom",
+      "displayName": "Red Mushroom",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 24,
+      "speedAmount": 24
+    },
+    {
+      "id": "robot_antenna",
+      "displayName": "Robot Antenna",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 528,
+      "speedAmount": 528
+    },
+    {
+      "id": "rotten_flesh",
+      "displayName": "Rotten Flesh",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 60,
+      "speedAmount": 60
+    },
+    {
+      "id": "royal_bug_s_blood",
+      "displayName": "Royal Bug's Blood",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 9090,
+      "speedAmount": 9090
+    },
+    {
+      "id": "seagull_feather",
+      "displayName": "Seagull Feather",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 18,
+      "speedAmount": 18
+    },
+    {
+      "id": "severed_heart",
+      "displayName": "Severed Heart",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 564,
+      "speedAmount": 564
+    },
+    {
+      "id": "silver_feather",
+      "displayName": "Silver Feather",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 2496,
+      "speedAmount": 2496
+    },
+    {
+      "id": "snow_clump",
+      "displayName": "Snow Clump",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 174,
+      "speedAmount": 174
+    },
+    {
+      "id": "stack_of_coins",
+      "displayName": "Stack of Coins",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 816,
+      "speedAmount": 816
+    },
+    {
+      "id": "stolen_harvest",
+      "displayName": "Stolen Harvest",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 264,
+      "speedAmount": 264
+    },
+    {
+      "id": "stone_plating",
+      "displayName": "Stone Plating",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 72,
+      "speedAmount": 72
+    },
+    {
+      "id": "torn_skin",
+      "displayName": "Torn Skin",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 144,
+      "speedAmount": 144
+    },
+    {
+      "id": "turtle_shell",
+      "displayName": "Turtle Shell",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 1968,
+      "speedAmount": 1968
+    },
+    {
+      "id": "waterlogged_branch",
+      "displayName": "Waterlogged Branch",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 216,
+      "speedAmount": 216
+    },
+    {
+      "id": "wolf_fang",
+      "displayName": "Wolf Fang",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 168,
+      "speedAmount": 168
+    },
+    {
+      "id": "wool",
+      "displayName": "Wool",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 66,
+      "speedAmount": 66
+    },
+    {
+      "id": "wybel_fluff",
+      "displayName": "Wybel Fluff",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 2904,
+      "speedAmount": 2904
+    },
+    {
+      "id": "zombie_eye",
+      "displayName": "Zombie Eye",
+      "type": "INGREDIENT",
+      "materialTier": 0,
+      "source": "Manual",
+      "requiredAmount": 3114,
+      "speedAmount": 3114
+    }
+  ]
+}

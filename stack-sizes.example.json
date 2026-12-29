@@ -1,0 +1,8 @@
+{
+  "default": 64,
+  "types": {
+    "MATERIAL": 64,
+    "INGREDIENT": 64
+  },
+  "items": {}
+}
