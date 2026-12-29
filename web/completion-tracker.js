@@ -30,13 +30,14 @@
       <div data-wct="content" hidden>
         <div class="stat-grid wct-stats" data-wct="stats"></div>
         <section class="list-panel">
-          <div class="section-heading wct-quest-head"><div><h2>Completed quests</h2><p data-wct="quest-note"></p></div><input type="search" class="textfield" data-wct="search" placeholder="Search completed quests" aria-label="Search completed quests"></div>
+          <div class="section-heading wct-quest-head"><div><h2>Quest checklist</h2><p data-wct="quest-note"></p></div><div class="wct-filters"><select data-wct="mode" aria-label="Content filter"><option value="remaining">Outstanding</option><option value="completed">Completed</option></select><input type="search" class="textfield" data-wct="search" placeholder="Search quests" aria-label="Search quests"></div></div>
           <div data-wct="quest-progress"></div><div class="wct-quests" data-wct="quests"></div>
+          <div class="wct-catalog-footer"><a href="https://wynncraft.wiki.gg/wiki/Quests" target="_blank" rel="noopener noreferrer">Quest catalog source</a><label class="button secondary small">Import saved Wiki HTML<input data-wct="catalog-file" type="file" accept=".html,.htm,text/html" hidden></label><span data-wct="catalog-status"></span></div>
         </section>
         <div class="wct-details">
-          <section class="list-panel"><div class="section-heading"><div><h2>Dungeons</h2><p>Recorded clears by dungeon</p></div></div><div data-wct="dungeons"></div></section>
-          <section class="list-panel"><div class="section-heading"><div><h2>Raids</h2><p>Recorded clears by raid</p></div></div><div data-wct="raids"></div></section>
-          <section class="list-panel wct-trials"><div class="section-heading"><div><h2>Time trials</h2><p>Completed trials, medals and best times</p></div></div><div data-wct="timeTrials"></div></section>
+          <section class="list-panel"><div class="section-heading"><div><h2>Dungeons</h2><p>First-clear checklist · documented reference</p></div></div><div data-wct="dungeons"></div></section>
+          <section class="list-panel"><div class="section-heading"><div><h2>Raids</h2><p>First-clear checklist</p></div></div><div data-wct="raids"></div></section>
+          <section class="list-panel wct-trials"><div class="section-heading"><div><h2>Time trials</h2><p>First-completion checklist</p></div></div><div data-wct="timeTrials"></div></section>
         </div>
         <section class="list-panel"><div class="section-heading"><div><h2>All characters</h2><p>Compare completion across this account</p></div></div><div class="wct-overflow" data-wct="comparison"></div></section>
       </div>`;
@@ -51,25 +52,54 @@
       const el = q('status');
       el.textContent = message; el.classList.toggle('estimate',!warn);
     };
+    const key = n => String(n??'').normalize('NFKC').replace(/[’]/g,"'").replace(/[–—]/g,'-').toLowerCase().trim().replace(/\s+/g,' ');
+    function aliases(name, mini=false) {
+      const k=key(name), out=[k];
+      if (mini || /^mini-?quest\s*-\s*/.test(k)) {
+        const bare=k.replace(/^mini-?quest\s*-\s*/,'');out.push(bare,'mini-quest - '+bare);
+      }
+      if (/^realm of light [ivx]+\s*-\s*/.test(k)) out.push(k.replace(/^realm of light [ivx]+\s*-\s*/,''));
+      return out;
+    }
+    const mode = () => q('mode').value === 'completed' ? 'completed' : 'remaining';
+    const catalog = name => report?.catalogs?.[name]?.data;
+    function remainingQuests(c) {
+      if (!Array.isArray(c?.quests) || !Array.isArray(catalog('quests'))) return null;
+      const done=new Set(c.quests.flatMap(n=>aliases(n)));
+      return catalog('quests').filter(r=>!aliases(r.name,r.mini).some(k=>done.has(k)));
+    }
+    function remainingBlock(c,k) {
+      const records=c?.[k]?.list, names=catalog(k);
+      if (!Array.isArray(records)||!Array.isArray(names))return null;
+      const done=new Set(records.filter(r=>k==='timeTrials'||r.count>0).map(r=>key(r.name)));
+      return names.filter(r=>!done.has(key(r.name)));
+    }
     function drawQuests(c) {
-      const list = c?.quests;
-      const query = q('search').value.toLocaleLowerCase().trim();
+      const query=key(q('search').value), remaining=remainingQuests(c), completed=c?.quests;
+      if (!Array.isArray(completed)) {
+        q('quests').innerHTML=empty('Quest completion records are unavailable.');return;
+      }
+      const list=mode()==='completed'?completed.map(name=>({name})):remaining;
       if (!Array.isArray(list)) {
-        q('quests').innerHTML = empty('Quest completion data is unavailable.');
+        q('quests').innerHTML=empty('Waiting for the current quest catalog. If the Wiki is unavailable, save its Quests page as HTML and import it below.');return;
+      }
+      const matches=list.filter(item=>key(item.name).includes(query));
+      q('quests').innerHTML=matches.length?'<ul>'+matches.map(item=>'<li><span aria-hidden="true">'+(mode()==='completed'?'✓':'○')+'</span><div>'+html(item.name)+(item.level!=null?'<small>Lv. '+fmt(item.level)+(item.mini?' · Mini-quest':'')+'</small>':item.mini?'<small>Mini-quest</small>':'')+'</div></li>').join('')+'</ul>':
+        empty(query?'No matching quests.':mode()==='completed'?'No completed quests recorded.':'No remaining quests in this catalog.');
+    }
+    function drawBlock(k,block,c) {
+      const records=block?.list, trials=k==='timeTrials';
+      if (!Array.isArray(records)) {q(k).innerHTML=empty('Detailed records unavailable.');return;}
+      if(mode()==='remaining'){
+        const remaining=remainingBlock(c,k);
+        if(!Array.isArray(remaining)){q(k).innerHTML=empty('Waiting for the current content catalog.');return;}
+        q(k).innerHTML=remaining.length?'<div class="wct-overflow"><table><thead><tr><th>Name</th><th>Level</th></tr></thead><tbody>'+remaining.map(r=>'<tr><td>○ '+html(r.name)+'</td><td>'+fmt(r.level)+'</td></tr>').join('')+'</tbody></table></div>':empty('No outstanding first completions in this catalog.');
         return;
       }
-      const matches = list.filter(name => name.toLocaleLowerCase().includes(query));
-      q('quests').innerHTML = matches.length ? '<ul>' + matches.map(name => '<li><span aria-hidden="true">✓</span>'+html(name)+'</li>').join('')+'</ul>' :
-        empty(query ? 'No completed quests match your search.' : 'No completed quests recorded.');
-    }
-    function drawBlock(key, block) {
-      const records = block?.list;
-      if (!Array.isArray(records)) { q(key).innerHTML = empty('Detailed records unavailable.'); return; }
-      if (!records.length) { q(key).innerHTML = empty('No completions recorded.'); return; }
-      const trials = key === 'timeTrials';
-      const head = '<thead><tr><th scope="col">'+(trials?'Trial':'Name')+'</th><th scope="col">'+(trials?'Medals':'Clears')+'</th>'+(trials?'<th scope="col">Best time</th>':'')+'</tr></thead>';
-      const sorted = trials ? records : [...records].sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name));
-      q(key).innerHTML = '<div class="wct-overflow"><table>'+head+'<tbody>'+sorted.map(r => '<tr><td>'+html(r.name)+'</td><td>'+fmt(trials?r.medals:r.count)+'</td>'+(trials?'<td>'+time(r.bestTime)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+      if(!records.length){q(k).innerHTML=empty('No completions recorded.');return;}
+      const head='<thead><tr><th scope="col">'+(trials?'Trial':'Name')+'</th><th scope="col">'+(trials?'Medals':'Clears')+'</th>'+(trials?'<th scope="col">Best time</th>':'')+'</tr></thead>';
+      const sorted=trials?records:[...records].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
+      q(k).innerHTML='<div class="wct-overflow"><table>'+head+'<tbody>'+sorted.map(r=>'<tr><td>'+html(r.name)+'</td><td>'+fmt(trials?r.medals:r.count)+'</td>'+(trials?'<td>'+time(r.bestTime)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
     }
     const quests = c => Array.isArray(c.quests) ? c.quests.length : null;
     function draw() {
@@ -98,29 +128,32 @@
       else showStatus('Last successful API read '+stamp+' · Updates with your existing sync interval.');
       q('content').hidden = !c;
       if (!c) return;
+      const todo=remainingQuests(c), n=quests(c), max=report.questTotal;
       const cards = [
-        ['Content completion',c.contentCompletion,'Wynncraft-reported score'],
-        ['Quests completed',quests(c),'Named quest completions'],
-        ['Discoveries',c.discoveries,'API total'],
-        ['Caves',c.caves,'API total'],
-        ['Dungeon clears',total(c.dungeons),'Includes repeat clears'],
-        ['Raid clears',total(c.raids),'Includes repeat clears'],
-        ['World events',c.worldEvents,'API total'],
-        ['Lootruns',c.lootruns,'API total'],
-        ['Time trials',total(c.timeTrials),'Completed trials']
+        ['Quests remaining',todo?.length??null,'Wiki catalog comparison'],
+        ['Dungeons remaining',remainingBlock(c,'dungeons')?.length??null,'Documented first-clear reference'],
+        ['Raids remaining',remainingBlock(c,'raids')?.length??null,'Live raid catalog'],
+        ['Time trials remaining',remainingBlock(c,'timeTrials')?.length??null,'Live trial catalog'],
+        ['Discoveries recorded',c.discoveries,'No named API checklist'],
+        ['Caves recorded',c.caves,'No named API checklist'],
+        ['World events recorded',c.worldEvents,'No individual event clear list'],
+        ['Lootruns recorded',c.lootruns,'No individual clear list'],
+        ['Content score',c.contentCompletion,'API-reported score']
       ];
-      q('stats').innerHTML = cards.map(([title,value,sub])=>'<div class="stat"><div class="label">'+title+'</div><strong class="'+(value==null?'':'accent')+'">'+fmt(value)+'</strong><div class="sub">'+(value==null?'Unavailable':sub)+'</div></div>').join('');
-      const n = quests(c), max = report.questTotal, progress = q('quest-progress');
-      q('quest-note').textContent = n == null ? 'Quest records unavailable' : fmt(n)+' completed · searchable by name';
-      // Quest count is a global reference, not proof of a per-character quest cap.
-      if (n != null && Number.isSafeInteger(max) && max > 0) {
-        const pct = Math.min(100,Math.round(n/max*100));
-        progress.innerHTML = '<div class="wct-quest-progress"><div><strong>'+fmt(n)+' / '+fmt(max)+'</strong><span>World quest count'+(report.questTotalStale?' (last known)':'')+'</span></div>'+
-          (n<=max?'<div class="progress-track" role="progressbar" aria-label="Completed quest names compared with world quest count" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>':'')+
-          '<small>Global reference only; the API does not identify unfinished quests or character-specific eligibility.</small></div>';
-      } else progress.innerHTML = '';
+      q('stats').innerHTML=cards.map(([title,value,sub])=>'<div class="stat"><div class="label">'+title+'</div><strong class="'+(value==null?'':'accent')+'">'+fmt(value)+'</strong><div class="sub">'+(value==null?'Unavailable':sub)+'</div></div>').join('');
+      q('quest-note').textContent=n==null?'Quest records unavailable':fmt(n)+' completed'+(todo?' · '+fmt(todo.length)+' outstanding in catalog':'');
+      const qc=report.catalogs?.quests;
+      q('catalog-status').textContent=qc?.error?(qc.data?'Last known catalog · refresh unavailable':'Catalog unavailable · import HTML'):qc?.busy?'Refreshing catalog…':qc?.data?fmt(qc.data.length)+' catalog entries':'Waiting for catalog';
+      const progress=q('quest-progress');
+      const all=catalog('quests');
+      if(todo&&all?.length){
+        const done=all.length-todo.length, pct=Math.round(done/all.length*100);
+        progress.innerHTML='<div class="wct-quest-progress"><div><strong>'+fmt(todo.length)+' remaining</strong><span>'+fmt(done)+' of '+fmt(all.length)+' catalog entries matched</span></div><div class="progress-track" role="progressbar" aria-label="Catalog completion" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct+'%"></span></div><small>Wiki reference, not a guarantee of individual eligibility; unmatched names may have changed.</small></div>';
+      }else if(n!=null&&Number.isSafeInteger(max)&&max>0){
+        progress.innerHTML='<div class="wct-quest-progress"><div><strong>'+fmt(Math.max(0,max-n))+' difference</strong><span>'+fmt(n)+' recorded / '+fmt(max)+' world quest count</span></div><small>World count only; not an exact character-specific outstanding checklist.</small></div>';
+      }else progress.innerHTML='';
       drawQuests(c);
-      for (const key of ['dungeons','raids','timeTrials']) drawBlock(key,c[key]);
+      for (const k of ['dungeons','raids','timeTrials']) drawBlock(k,c[k],c);
       q('comparison').innerHTML = '<table><thead><tr><th scope="col">Character</th><th scope="col">Content score</th><th scope="col">Quests</th><th scope="col">Discoveries</th><th scope="col">Caves</th><th scope="col">Dungeon clears</th><th scope="col">Raid clears</th><th scope="col">Trials</th></tr></thead><tbody>'+
         chars.map(ch=>'<tr class="'+(ch.uuid===selected?'wct-chosen':'')+'"><td><button type="button" class="wct-character-link" data-wct-select="'+html(ch.uuid)+'">'+html(label(ch))+'</button></td>'+[ch.contentCompletion,quests(ch),ch.discoveries,ch.caves,total(ch.dungeons),total(ch.raids),total(ch.timeTrials)].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
     }
@@ -152,6 +185,16 @@
     }
     q('character').addEventListener('change', e=>select(e.target.value));
     q('search').addEventListener('input', ()=>drawQuests(report?.characters.find(c=>c.uuid===selected)));
+    q('mode').addEventListener('change',draw);
+    q('catalog-file').addEventListener('change',async e=>{
+      const file=e.target.files?.[0];if(!file)return;
+      try{
+        if(file.size>8_000_000)throw Error('Choose a saved HTML file under 8 MB.');
+        const r=await fetch('/api/completion/import-catalog',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({html:await file.text()})});
+        const data=await r.json();if(!r.ok)throw Error(data.error||'Import failed.');
+        q('catalog-status').textContent=data.message;seen='';load(true);
+      }catch(err){q('catalog-status').textContent=err.message;}finally{e.target.value='';}
+    });
     page.addEventListener('click', e=>{
       const b = e.target.closest('[data-wct-select]');
       if (b) { select(b.dataset.wctSelect); window.scrollTo({top:0,behavior:'smooth'}); }

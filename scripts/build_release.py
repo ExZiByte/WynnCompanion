@@ -33,7 +33,7 @@ def build(root, output, tag):
     for rel,p in paths.items():
         if not p.is_file() or p.is_symlink() or any(parent.is_symlink() for parent in p.parents if parent!=root and root in parent.parents):
             raise SystemExit(f'Invalid release file: {rel}')
-        if p.name in ('state.json','background-media.json','stack-sizes.json','repository.json','github-token','api-token.json','launch-options.json') or p.suffix in ('.pem','.key'):
+        if p.name in ('state.json','background-media.json','stack-sizes.json','repository.json','github-token','api-token.json','quest-catalog-cache.json','launch-options.json') or p.suffix in ('.pem','.key'):
             raise SystemExit(f'Local config or credential file not permitted: {rel}')
     output.mkdir(parents=True,exist_ok=True)
     name = f'wynn-companion-dashboard-{tag}.zip'

@@ -13,6 +13,7 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 import server as app
+from wynn_api import ApiCooldown
 
 ROOT=pathlib.Path(__file__).resolve().parent
 PROFESSIONS=('alchemism','armouring','cooking','jeweling','scribing','tailoring','weaponsmithing','woodworking')
@@ -77,18 +78,19 @@ def normalize_profile(raw):
             'activeCharacter':optional_uuid(raw.get('activeCharacter')),
             'characters':chars}
 
-def fetch_profile(player):
+def fetch_profile(player,client=None):
     player=player_identifier(player)
     # The API requires a bare fullResult flag, not fullResult=true.
     req=Request(API+quote(player,safe='')+'?fullResult',
                 headers={'Accept':'application/json','User-Agent':'WynnCompanion-ProfessionSync/0.2.0'})
     try:
-        with build_opener(NoRedirect()).open(req,timeout=9) as response:
+        with (client.open(req.full_url,'PLAYER',timeout=9) if client else build_opener(NoRedirect()).open(req,timeout=9)) as response:
             raw=response.read(MAX_RESPONSE+1)
             if len(raw)>MAX_RESPONSE:raise ApiProblem('API response is too large.',120)
             try:obj=json.loads(raw.decode('utf-8'))
             except (ValueError,UnicodeError):raise ApiProblem('The Wynncraft API returned invalid JSON.',60)
             return normalize_profile(obj)
+    except ApiCooldown as e:raise ApiProblem(str(e),e.delay)
     except HTTPError as e:
         if e.code==429:
             delays=[60]
@@ -100,6 +102,7 @@ def fetch_profile(player):
                 except (ValueError,TypeError):pass
             raise ApiProblem('Wynncraft rate-limited the request. Sync will retry later.',max(delays))
         if e.code==300:raise ApiProblem('The username matches multiple players. Enter the exact player UUID.',120)
+        if e.code==401:raise ApiProblem('Wynncraft rejected the API token. Check Settings.',120)
         if e.code==403:raise ApiProblem('The Wynncraft API denied access. Check account access rules.',120)
         if e.code==404:raise ApiProblem('Player not found. Verify the username or UUID.',120)
         raise ApiProblem(f'Wynncraft returned HTTP {e.code}. Retrying later.',60)

@@ -58,16 +58,16 @@ def record_block(value, trials=False):
         records = []
         for title, v in value['list'].items():
             if not isinstance(title, str) or not title.strip():
-                continue
+                records=None;break
             if trials:
-                if isinstance(v, dict):
-                    records.append({'name': title, 'medals': count(v.get('medals')),
-                                    'bestTime': count(v.get('bestTime'))})
+                if not isinstance(v, dict):records=None;break
+                records.append({'name': title, 'medals': count(v.get('medals')),
+                                'bestTime': count(v.get('bestTime'))})
             else:
                 n = count(v)
-                if n is not None:
-                    records.append({'name': title, 'count': n})
-        records.sort(key=lambda x: x['name'].casefold())
+                if n is None:records=None;break
+                records.append({'name': title, 'count': n})
+        if records is not None:records.sort(key=lambda x: x['name'].casefold())
     return {'total': count(value.get('total')), 'list': records}
 
 
@@ -245,8 +245,8 @@ class CompletionHandler(stacks.StackHandler):
 
 
 if __name__ == '__main__':
-    ps.SyncedDashboard = CompletionDashboard
-    ps.SyncedHandler = CompletionHandler
+    from dashboard_features import extend
+    ps.SyncedDashboard, ps.SyncedHandler = extend(CompletionDashboard, CompletionHandler)
     version_file = ROOT/'VERSION'
     release_version = version_file.read_text().strip() if version_file.is_file() else '0.3.0'
     print(f'Wynn Companion {release_version}: Character Completion Tracker', flush=True)

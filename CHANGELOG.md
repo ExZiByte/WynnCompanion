@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+- Outstanding-first quest, dungeon, raid and trial reference checklists.
+- World event schedules, countdowns, coordinates, levels, rewards and beacon placement.
+- Optional local Wynncraft API token, authentication test, guest mode, observed per-bucket rate limits and shared cooldown.
+- No Fabric mod or updater replacement is needed.
+
 ## 0.3.1
 - Consolidated dashboard from the 0.3.0 release and all previous patches.
 - Added repeatable GitHub Actions tests and stable versioned releases.

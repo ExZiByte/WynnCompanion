@@ -17,3 +17,4 @@ __pycache__/
 .sync-countdown-backup-*
 *.log
 .DS_Store
+quest-catalog-cache.json

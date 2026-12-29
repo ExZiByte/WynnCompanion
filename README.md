@@ -40,7 +40,7 @@ dashboard directory, separate from the released code.
 
 The launcher checks at startup only. No background updater, no automatic
 restarts, and no Minecraft restart. The game mod is not auto-installed or
-replaced. There is no new Wynncraft API auth feature in this update.
+replaced. Wynncraft API authentication is optional and can be configured in Settings.
 
 ### Private repository (optional)
 
@@ -121,8 +121,8 @@ release; replacement of the bootstrap is needed if its update protocol changes.
 5. In GitHub, open **Actions → Wynn Companion CI and release → Run workflow**.
    Select the `main` branch, check **publish**, and click **Run workflow**.
    The workflow tests the code, packages it, creates the version tag and
-   publishes GitHub Release `v0.3.1`. Alternatively, publish from a terminal
-   with `git tag v0.3.1 && git push origin v0.3.1`.
+   publishes the GitHub Release matching `VERSION`. Alternatively, publish from a terminal
+   with `git tag "v$(cat VERSION)" && git push origin "v$(cat VERSION)"`.
    A failed test prevents publication.
 6. Verify the Release contains the dashboard ZIP, matching SHA-256 file and
    updater bootstrap ZIP. Tell Jersey the repository name and give him
@@ -157,6 +157,37 @@ a pushed version tag matching VERSION requests publication of a stable release. 
 need a personal token; its job-scoped GitHub token handles publication.
 The releases are intended for use on demand rather than silent updates
 during a game.
+
+## 0.3.2 features
+
+- Character completion opens on **Outstanding**. Choose Completed to see
+  your previous clear history. The Wiki quest catalog is retrieved
+  without credentials and compared to the names in the Wynncraft API.
+  There is no per-character official unfinished quest list; the comparison
+  is a reference, not a prerequisite/eligibility calculation. If Wiki
+  retrieval is unavailable, save the official Quest page as HTML and use
+  **Import saved Wiki HTML** in the dashboard. Only parsed titles and level
+  metadata are stored locally. Raids and time trials use live API catalogs;
+  dungeon names use a documented reference list. Discovery, cave and
+  world event/lootrun completion numbers do not have named API records.
+- **World events** shows upcoming API-visible starts, countdowns,
+  level, difficulty, requirements, rewards and event coordinates. Copy
+  coordinates or place a beacon via the existing Minecraft bridge. The
+  endpoint exposes only starts in its next 15-minute visibility window;
+  a null or elapsed start is not proof that an event is active. The shared
+  event catalog is cached by Wynncraft for two minutes. Choose a 2–60 minute
+  sync interval on the World events screen.
+- **Settings → Wynncraft API authentication**: generate your own API token
+  in the Wynncraft developer dashboard. Enter it in the password field,
+  choose **Test and save**, and inspect the six rate-limit buckets. Only
+  observed header values are shown. The local Python server saves the token
+  to `api-token.json` in the persistent dashboard configuration directory
+  with mode 0600. The token is never included in API state reports, the
+  source repository, release packages, or logged URLs. It is sent only as
+  an Authorization bearer header to the official HTTPS Wynncraft API.
+  Removing the token returns to guest mode. Keep your GitHub repository
+  download token separate from your Wynncraft token. The existing profile
+  refresh interval is unchanged.
 
 ## Developer tests and packaging
 

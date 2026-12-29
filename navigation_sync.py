@@ -110,8 +110,8 @@ def rank_locations(locations,position,material,warning=''):
 
 
 class Lookup:
-    def __init__(self):
-        self.cache={};self.lock=threading.Lock();self.last={};self.blocked={}
+    def __init__(self,client=None):
+        self.client=client;self.cache={};self.lock=threading.Lock();self.last={};self.blocked={}
     def fetch(self,path,bucket):
         with self.lock:
             now=time.time()
@@ -122,7 +122,7 @@ class Lookup:
             self.last[bucket]=time.time()
             req=Request(API+path,headers={'Accept':'application/json','User-Agent':'WynnCompanionNavigation/0.2.4'})
             try:
-                with build_opener(ps.NoRedirect()).open(req,timeout=12) as r:
+                with (self.client.open(req.full_url,bucket,timeout=12) if self.client else build_opener(ps.NoRedirect()).open(req,timeout=12)) as r:
                     data=r.read(MAX+1)
                     if len(data)>MAX:raise ValueError('Wynncraft data too large.')
                     raw=json.loads(data)
@@ -139,7 +139,7 @@ class Lookup:
 
 class Navigation:
     def __init__(self,dashboard):
-        self.dashboard=dashboard;self.lookup=Lookup();self.lock=threading.Lock()
+        self.dashboard=dashboard;self.lookup=Lookup(getattr(dashboard,'api',None));self.lock=threading.Lock()
     def bridge_dir(self):
         with self.dashboard.lock:
             instance=self.dashboard.data.get('instance','')

@@ -1,0 +1,11 @@
+.wwe-interval{display:flex;flex-direction:column;gap:5px;min-width:145px;color:var(--muted);font-size:12px}
+.wwe-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.wwe-tools .textfield{max-width:240px}
+.wwe-event{border-bottom:1px solid var(--border)}.wwe-event:last-child{border-bottom:0}
+.wwe-event summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;list-style:none}
+.wwe-event summary:hover{background:var(--panel2)}.wwe-event summary>div:first-child:before{content:'▸';color:var(--accent);margin-right:8px}.wwe-event[open] summary>div:first-child:before{content:'▾'}
+.wwe-muted{display:block;color:var(--muted);font-size:12px;margin-top:4px}.wwe-time{text-align:right}.wwe-time strong{color:var(--accent)}
+.wwe-expanded{padding:8px 19px 16px;background:var(--panel2);display:grid;gap:12px}.wwe-expanded p{font-size:13px;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}
+.wwe-location{display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap}.wwe-location>div{flex:1;min-width:160px}.wwe-location small{display:block;color:var(--muted);font-size:11px}.wwe-location code{color:var(--accent)}
+.wwe-auth{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px}.wwe-auth .notice{margin:12px 0}.wwe-auth .button-row{margin-top:12px}.wwe-auth label{display:block;margin-bottom:6px}.wwe-auth a{display:inline-block;margin:8px 0}
+.wwe-buckets{margin-top:13px;border-top:1px solid var(--border);padding-top:12px}.wwe-buckets summary{cursor:pointer;font-weight:650}.wwe-rate{display:grid;grid-template-columns:1fr auto;gap:3px;border-bottom:1px solid var(--border);padding:9px 0;font-size:12px}.wwe-rate small{grid-column:1/-1;color:var(--muted)}
+@media(max-width:700px){.wwe-event summary{padding:12px}.wwe-time{max-width:45%}.wwe .stat-grid{grid-template-columns:1fr}.wwe-tools .textfield{width:100%}}
