@@ -18,3 +18,5 @@ __pycache__/
 *.log
 .DS_Store
 quest-catalog-cache.json
+
+wynnventory-key.json

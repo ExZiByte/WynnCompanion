@@ -246,7 +246,8 @@ class CompletionHandler(stacks.StackHandler):
 
 if __name__ == '__main__':
     from dashboard_features import extend
-    ps.SyncedDashboard, ps.SyncedHandler = extend(CompletionDashboard, CompletionHandler)
+    from market_tracker import extend as extend_market
+    ps.SyncedDashboard, ps.SyncedHandler = extend_market(*extend(CompletionDashboard, CompletionHandler))
     version_file = ROOT/'VERSION'
     release_version = version_file.read_text().strip() if version_file.is_file() else '0.3.0'
     print(f'Wynn Companion {release_version}: Character Completion Tracker', flush=True)

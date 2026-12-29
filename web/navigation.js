@@ -149,6 +149,8 @@
     }
     place(p);
   });
+  // Read-only market contract integration uses the existing validated location dialog.
+  if(typeof window!=='undefined') window.wynnOpenGatheringLocation = open;
   function decorate(){
     const list=document.getElementById('stageList');
     const stages=getState()?.stages;

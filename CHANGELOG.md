@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+- Local gathering contract board with expiry, assigned stock, partial delivery, confirmed earnings, and estimated E/hour.
+- Wynnventory v2 crowdsourced sale listing search with separately stored read-only API key.
+- Existing best/closest/exact beacon dialog and tier-specific tracked stock.
+- No public buy-offer API verified; manually entered contracts only. No automated trades.
+
 ## 0.3.2
 - Outstanding-first quest, dungeon, raid and trial reference checklists.
 - World event schedules, countdowns, coordinates, levels, rewards and beacon placement.

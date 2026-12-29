@@ -189,6 +189,44 @@ during a game.
   download token separate from your Wynncraft token. The existing profile
   refresh interval is unchanged.
 
+## 0.3.3 – Gathering contracts and market reference
+
+- In **Settings → Wynnventory API authentication**, paste your own read-only
+  key and select **Test and save**. It is saved in `wynnventory-key.json`
+  (JSON object with a `key` string, private mode 0600) in the persistent
+  launcher root. The older Wynncraft key remains in `api-token.json`.
+  Never commit either file. No key is shipped with the release.
+- **Gathering contracts** is a local board. Manually add confirmed direct
+  requests or observed buy offers with item, tier, quantity and emeralds per
+  unit. Observed orders must have an expiry. These are not reservations and
+  neither orders nor trades are created in Minecraft.
+- Record assigned/gathered stock, measured units per minute, and confirmed
+  partial deliveries with actual payment and optional elapsed gathering
+  minutes. Sort by estimated payout, hourly rate, remaining gathering time
+  or readiness; filter by profession. Earnings are confirmed, not inferred
+  from inventory changes. The market total reflects local active contracts
+  only, not total server buy-side demand.
+- **Market reference** uses the documented Wynnventory v2 sale listings
+  endpoint, paginated search, tier filters and reported-price sorting.
+  Prices are displayed as reported, not assumed to be unit prices or buy
+  offers. Data is crowdsourced and may be stale or incomplete. No public
+  buy-order endpoint is documented; this update does not discover or sync
+  global buy offers. A future in-game inspection would require separately
+  verifying which buy-side data the client actually receives.
+- The market cache interval defaults to 120 seconds, adjustable 30–3600
+  seconds, with a minimum request spacing and HTTP 429 backoff. Only the
+  open Market reference tab refreshes the last submitted query. The player
+  and World Events sync schedules are unchanged.
+- Planned items use the existing best/closest/exact beacon dialog, including
+  alternate material tiers (same gathering location; tier-specific counts).
+  Unmapped items can use the Wiki link. The existing bridge may only report
+  configured shopping-cart items, and cached banks may be incomplete.
+  Stock is a reference, not a reserved allocation; progress remains manual.
+- There is no Fabric mod rebuild or new updater installation required.
+
+API references: https://github.com/Wynnventory/WynnVentory_Web/blob/main/docs/API_V2.md
+and https://wynnventory.com/developer/api-key.
+
 ## Developer tests and packaging
 
 From the repository root:
