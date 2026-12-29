@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4
+- Remove gathering contracts and Wynnventory market integration; keep unrelated local data and credentials.
+- Favorite-only scheduled World Event alerts with native Linux or browser notification delivery, configurable lead time, and persistent occurrence deduplication.
+- Standalone full ingredient catalog, local filters and existing best/closest/exact beacon dialog.
+- No Fabric mod rebuild or updater replacement.
+
 ## 0.3.3
 - Local gathering contract board with expiry, assigned stock, partial delivery, confirmed earnings, and estimated E/hour.
 - Wynnventory v2 crowdsourced sale listing search with separately stored read-only API key.

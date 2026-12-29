@@ -189,43 +189,49 @@ during a game.
   download token separate from your Wynncraft token. The existing profile
   refresh interval is unchanged.
 
-## 0.3.3 – Gathering contracts and market reference
+## 0.3.4 – Favorite World Event alerts and ingredient finder
 
-- In **Settings → Wynnventory API authentication**, paste your own read-only
-  key and select **Test and save**. It is saved in `wynnventory-key.json`
-  (JSON object with a `key` string, private mode 0600) in the persistent
-  launcher root. The older Wynncraft key remains in `api-token.json`.
-  Never commit either file. No key is shipped with the release.
-- **Gathering contracts** is a local board. Manually add confirmed direct
-  requests or observed buy offers with item, tier, quantity and emeralds per
-  unit. Observed orders must have an expiry. These are not reservations and
-  neither orders nor trades are created in Minecraft.
-- Record assigned/gathered stock, measured units per minute, and confirmed
-  partial deliveries with actual payment and optional elapsed gathering
-  minutes. Sort by estimated payout, hourly rate, remaining gathering time
-  or readiness; filter by profession. Earnings are confirmed, not inferred
-  from inventory changes. The market total reflects local active contracts
-  only, not total server buy-side demand.
-- **Market reference** uses the documented Wynnventory v2 sale listings
-  endpoint, paginated search, tier filters and reported-price sorting.
-  Prices are displayed as reported, not assumed to be unit prices or buy
-  offers. Data is crowdsourced and may be stale or incomplete. No public
-  buy-order endpoint is documented; this update does not discover or sync
-  global buy offers. A future in-game inspection would require separately
-  verifying which buy-side data the client actually receives.
-- The market cache interval defaults to 120 seconds, adjustable 30–3600
-  seconds, with a minimum request spacing and HTTP 429 backoff. Only the
-  open Market reference tab refreshes the last submitted query. The player
-  and World Events sync schedules are unchanged.
-- Planned items use the existing best/closest/exact beacon dialog, including
-  alternate material tiers (same gathering location; tier-specific counts).
-  Unmapped items can use the Wiki link. The existing bridge may only report
-  configured shopping-cart items, and cached banks may be incomplete.
-  Stock is a reference, not a reserved allocation; progress remains manual.
-- There is no Fabric mod rebuild or new updater installation required.
+- In **World events**, select **All events** to see the complete event list,
+  then click the star beside events to follow. **Favorites only** displays
+  those events even when they have no visible schedule.
+- Choose notification delivery: **Linux desktop** uses the local desktop
+  notification service via `notify-send` (usually libnotify); it works
+  while the local dashboard server is running in a graphical user session,
+  including when the browser is closed. **Browser notification** requests
+  browser permission and works across dashboard views while the tab is open;
+  browser background throttling, Do Not Disturb and OS permissions may apply.
+  **Off** disables automatic notifications. The **Send test** button is an
+  explicit diagnostic, not an event alert.
+- Select how long before a scheduled start to alert (0–15 minutes). Only
+  favorites are notified, once per event ID and scheduled occurrence,
+  including across tabs/restarts. The server follows the user's existing
+  World Event sync interval while notifications are enabled and favorites
+  exist. The API only exposes a short schedule window and does not confirm
+  live event status; long refresh intervals or stale/error data may miss
+  events. A two-minute interval is recommended.
+- **Ingredient finder** loads the full official item database on first visit,
+  extracts ingredients independently of any leveling plan, and caches the
+  catalog locally in server memory for an hour. Search by item or profession,
+  filter by tier, level, profession and reported coordinates; sort results.
+  Choose **Find locations** to use the existing best / closest / exact beacon
+  dialog. Best is ranked by density of distinct recorded positions (ties
+  use proximity if known), not real mob count or drop rates. Unknown metadata
+  and items with no verified drop coordinates stay searchable; use the Wiki
+  or manual coordinates when available. The current Minecraft bridge is
+  unchanged.
+- The 0.3.3 gathering-contract UI, market API and Wynnventory settings are
+  removed. Existing contract data and unused key files are not deleted, in
+  case a rollback is needed. If desired, manually remove/revoke the separate
+  unused `wynnventory-key.json` credential. Wynncraft API auth stays intact.
+- When merging this developer ZIP over 0.3.3, delete these obsolete source
+  files from your Git repository (a ZIP merge cannot delete files):
+  `market_tracker.py`, `web/market-tracker.js`, `web/market-tracker.css`,
+  `tests/test_market_tracker.py`, `tests/test_market_ui.js`.
+  The release builder also explicitly excludes legacy market code/assets.
+  The existing updater installs into a clean version directory; Jersey
+  does not need to remove files himself.
 
-API references: https://github.com/Wynnventory/WynnVentory_Web/blob/main/docs/API_V2.md
-and https://wynnventory.com/developer/api-key.
+Ingredient API reference: https://docs.wynncraft.com/modules/item-recipe/list-items
 
 ## Developer tests and packaging
 

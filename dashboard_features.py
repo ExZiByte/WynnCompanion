@@ -7,12 +7,14 @@ import uuid
 from urllib.parse import urlsplit
 
 import content_sources as cs
+import event_alerts as ea
+from ingredient_catalog import Catalog
 import profession_sync as ps
 import server as app
 from wynn_api import WynnApi, config_dir, safe_write
 
 ROOT=pathlib.Path(__file__).resolve().parent
-INJECT=b'<link rel="stylesheet" href="/world-events.css"><script src="/world-events.js" defer></script>'
+INJECT=b'<link rel="stylesheet" href="/world-events.css"><script src="/world-events.js" defer></script><link rel="stylesheet" href="/ingredient-finder.css"><script src="/ingredient-finder.js" defer></script>'
 def extend(BaseDashboard,BaseHandler):
     class ExpandedDashboard(BaseDashboard):
         def __init__(self,path):
@@ -28,6 +30,11 @@ def extend(BaseDashboard,BaseHandler):
             interval=self.data.get('worldEventIntervalSeconds',120)
             if type(interval) is not int or not 120<=interval<=3600:interval=120
             self.events=cs.Source(lambda:cs.normalize_events(self.api.get('map/world-events')),interval)
+            self.event_alerts=ea.EventAlerts(self)
+            self.ingredients=Catalog(self.api)
+        def refresh(self):
+            super().refresh()
+            self.event_alerts.step()
         def _content_changed(self):
             with self.lock:self._completion_version+=1
         def _fetch_quest_count(self):
@@ -38,6 +45,7 @@ def extend(BaseDashboard,BaseHandler):
         def report(self):
             r=super().report()
             r['wynnApi']=self.api.report()
+            r['worldEventAlerts']=self.event_alerts.status()
             return r
         def completion_report(self):
             r=super().completion_report()
@@ -56,7 +64,7 @@ def extend(BaseDashboard,BaseHandler):
         def events_report(self):
             self.events.ensure()
             snap=self.events.snapshot()
-            return {**snap,'intervalSeconds':self.events.ttl,'now':int(time.time()*1000)}
+            return {**snap,'intervalSeconds':self.events.ttl,'now':int(time.time()*1000),'alerts':self.event_alerts.status(),'alertDue':bool(self.event_alerts.due())}
         def event_interval(self,value):
             interval=app.integer(value,120,3600)
             with self.events.lock:
@@ -93,16 +101,17 @@ def extend(BaseDashboard,BaseHandler):
             return super().send_bytes(body,content_type,code)
         def do_GET(self):
             route=urlsplit(self.path).path
-            if route not in ('/api/world-events','/api/wynn-auth','/world-events.js','/world-events.css'):
+            if route not in ('/api/world-events','/api/wynn-auth','/world-events.js','/world-events.css','/api/ingredients','/ingredient-finder.js','/ingredient-finder.css'):
                 return super().do_GET()
             if not self.allowed():return self.send_json({'error':'Local access only'},403)
             if route=='/api/world-events':return self.send_json(self.server.dashboard.events_report())
             if route=='/api/wynn-auth':return self.send_json(self.server.dashboard.api.report())
+            if route=='/api/ingredients':return self.send_json(self.server.dashboard.ingredients.report())
             try:return self.send_bytes((ROOT/'web'/route[1:]).read_bytes(),'text/javascript; charset=utf-8' if route.endswith('.js') else 'text/css; charset=utf-8')
             except OSError:return self.send_json({'error':'Asset unavailable'},404)
         def do_POST(self):
             route=urlsplit(self.path).path
-            routes=('/api/wynn-auth','/api/world-events/settings','/api/world-events/beacon','/api/completion/import-catalog')
+            routes=('/api/wynn-auth','/api/world-events/settings','/api/world-events/beacon','/api/world-events/alerts','/api/completion/import-catalog')
             if route not in routes:return super().do_POST()
             if not self.allowed():return self.send_json({'error':'Local access only'},403)
             if self.headers.get('Content-Type','').split(';')[0]!='application/json':return self.send_json({'error':'JSON required'},415)
@@ -113,6 +122,7 @@ def extend(BaseDashboard,BaseHandler):
                 d=self.server.dashboard
                 if route=='/api/wynn-auth':return self.send_json(d.auth_action(p))
                 if route=='/api/world-events/settings':return self.send_json(d.event_interval(p.get('intervalSeconds')))
+                if route=='/api/world-events/alerts':return self.send_json(d.event_alerts.action(p))
                 if route=='/api/completion/import-catalog':return self.send_json(d.import_catalog(p.get('html')))
                 # Only server-known event coordinates; never arbitrary commands.
                 data=d.events.snapshot()['data'] or []
@@ -133,6 +143,6 @@ def extend(BaseDashboard,BaseHandler):
                 return self.send_json({'error':str(e) if route!='/api/wynn-auth' or type(e) is ValueError else 'Authentication request failed.'},400)
             except OSError:return self.send_json({'error':'Could not save local configuration or reach source.'},500)
         def log_message(self,fmt,*args):
-            if self.path.startswith(('/api/wynn-auth','/api/world-events')):return
+            if self.path.startswith(('/api/wynn-auth','/api/world-events','/api/ingredients')):return
             return super().log_message(fmt,*args)
     return ExpandedDashboard,ExpandedHandler

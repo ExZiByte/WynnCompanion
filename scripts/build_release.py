@@ -10,8 +10,8 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 REQUIRED=('VERSION','completion_tracker.py','server.py','profession_sync.py','navigation_sync.py',
           'account_sync.py','profile_header.py','profile_media.py','stack_tooltips.py','web/index.html',
-          'web/app.js','market_tracker.py','web/market-tracker.js','web/market-tracker.css','web/completion-tracker.js','data/plan.json','data/full-cart.json','data/cart-1-103.json')
-SKIP={'wynn_update.py','install-sync-countdown.py'}
+          'web/app.js','event_alerts.py','ingredient_catalog.py','web/ingredient-finder.js','web/ingredient-finder.css','web/completion-tracker.js','data/plan.json','data/full-cart.json','data/cart-1-103.json')
+SKIP={'wynn_update.py','install-sync-countdown.py','market_tracker.py'}
 
 
 def build(root, output, tag):
@@ -25,7 +25,7 @@ def build(root, output, tag):
         if (root/directory).exists():
             files += [p for p in (root/directory).rglob('*') if p.is_file()
                       and not any(x.startswith('.') or x=='__pycache__' for x in p.relative_to(root).parts)
-                      and p.suffix not in ('.pyc','.pyo')]
+                      and p.suffix not in ('.pyc','.pyo') and p.name not in ('market-tracker.js','market-tracker.css')]
     paths={p.relative_to(root).as_posix():p for p in files}
     if not set(REQUIRED) <= paths.keys():
         raise SystemExit('Missing required dashboard files.')

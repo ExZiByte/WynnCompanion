@@ -35,21 +35,34 @@ def gather_locations(raw,name):
         except (ValueError,KeyError):continue
         out.append({**p,'label':str(n.get('resource'))+' gathering node','source':'Wynncraft gathering map','level':n.get('level')})
     return out, ('The map shares this resource name across different professions. Verify the node type before gathering.' if resource in AMBIGUOUS else '')
+def mob_drop_locations(item):
+    out=[]
+    mobs=item.get('droppedBy') or []
+    if not isinstance(mobs,list):return out
+    for mob in mobs[:2000]:
+        if not isinstance(mob,dict):continue
+        points=mob.get('coords') or []
+        if not isinstance(points,list):continue
+        for c in points[:2000]:
+            if isinstance(c,dict):c=[c.get(k) for k in ('x','y','z')]+[c.get('radius')]
+            if not isinstance(c,(list,tuple)) or len(c)<3:continue
+            try:p=coords(*c[:3])
+            except (ValueError,TypeError):continue
+            out.append({**p,'label':str(mob.get('name') or 'Mob')[:100],'source':'Wynncraft ingredient drop data','radius':c[3] if len(c)>3 and isinstance(c[3],(int,float)) and not isinstance(c[3],bool) and math.isfinite(c[3]) else None})
+            if len(out)>=20000:return out
+    return out
+
 def ingredient_locations(raw,name):
     if isinstance(raw,dict):raw=raw.get('results',list(raw.values()))
+    if isinstance(raw,dict):raw=list(raw.values())
     if not isinstance(raw,list):raise ValueError('Unexpected item-search response.')
     out=[]
     for item in raw:
-        if not isinstance(item,dict) or item.get('type')!='ingredient':continue
+        if not isinstance(item,dict) or str(item.get('type','')).lower()!='ingredient':continue
         if app.normal(item.get('displayName',''))!=app.normal(name) and app.normal(item.get('internalName',''))!=app.normal(name):continue
-        for mob in item.get('droppedBy') or []:
-            if not isinstance(mob,dict):continue
-            for c in mob.get('coords') or []:
-                if not isinstance(c,(list,tuple)) or len(c)<3:continue
-                try:p=coords(*c[:3])
-                except ValueError:continue
-                out.append({**p,'label':str(mob.get('name') or 'Mob')[:100],'source':'Wynncraft ingredient drop data','radius':c[3] if len(c)>3 and isinstance(c[3],(int,float)) and not isinstance(c[3],bool) else None})
+        out.extend(mob_drop_locations(item))
     return out,''
+
 def bounded_env(name,default,lo,hi):
     try:return max(lo,min(hi,int(os.environ.get(name,default))))
     except (TypeError,ValueError):return default
@@ -159,24 +172,33 @@ class Navigation:
             if not isinstance(p,dict) or any(not isinstance(p.get(k),(int,float)) or isinstance(p[k],bool) or not math.isfinite(p[k]) for k in ('x','y','z')):s['position']=None
             return s
         except (OSError,ValueError,KeyError,TypeError,AttributeError):return default
+    def resolve(self,key):
+        if not isinstance(key,str):raise ValueError('Unknown item.')
+        if key in ITEMS:return ITEMS[key],None
+        catalog=getattr(self.dashboard,'ingredients',None)
+        row=catalog.item(key) if catalog else None
+        if not row:raise ValueError('Unknown item; load the ingredient catalog first.')
+        return row['name'],row
     def locations(self,key):
-        if key not in ITEMS:raise ValueError('Unknown planned item.')
-        name=ITEMS[key];material=key.startswith('MATERIAL:')
-        raw=self.lookup.fetch('map/gathering-nodes','MAP') if material else self.lookup.fetch('item/search/'+quote(name,safe=''),'ITEMS')
-        loc,warning=(gather_locations(raw,name) if material else ingredient_locations(raw,name))
+        name,row=self.resolve(key);material=key.startswith('MATERIAL:')
+        if row and row['locations']:
+            loc,warning=row['locations'],''
+        else:
+            raw=self.lookup.fetch('map/gathering-nodes','MAP') if material else self.lookup.fetch('item/search/'+quote(name,safe=''),'ITEMS')
+            loc,warning=(gather_locations(raw,name) if material else ingredient_locations(raw,name))
         s=self.status();position=s.get('position') if s.get('status')=='ready' else None
         results,best,nearest=rank_locations(loc,position,material,warning)
         return {'item':name,'key':key,'locations':results,'total':len(results),'warning':warning,'nearestAvailable':nearest is not None,'bestIndex':best,'nearestIndex':nearest,'densityRadius':DENSITY_RADIUS,'verticalTolerance':VERTICAL_TOLERANCE,'densityMetric':'gathering nodes' if material else 'recorded drop locations','bridge':s}
     def place(self,p):
         key=p.get('key')
-        if key not in ITEMS:raise ValueError('Unknown planned item.')
+        name,_=self.resolve(key)
         target=coords(p.get('x'),p.get('y'),p.get('z'))
         with self.lock:
             root=self.bridge_dir();s=self.status()
             if not root or s.get('status')!='ready':raise ValueError(s.get('message','Bridge is not ready.'))
-            # Only known plan item and three bounded integers are written; no arbitrary commands.
+            # Only known plan/catalog item and three bounded integers are written; no arbitrary commands.
             rid=str(uuid.uuid4())
-            app.atomic_json(root/'navigation_request.json',{'schemaVersion':1,'id':rid,'timestamp':int(time.time()*1000),**target,'label':ITEMS[key]})
+            app.atomic_json(root/'navigation_request.json',{'schemaVersion':1,'id':rid,'timestamp':int(time.time()*1000),**target,'label':name})
             return {'requestId':rid,'status':'queued',**target}
 
 class Handler(ps.SyncedHandler):
