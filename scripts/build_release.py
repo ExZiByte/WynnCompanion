@@ -10,7 +10,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 REQUIRED=('VERSION','completion_tracker.py','server.py','profession_sync.py','navigation_sync.py',
           'account_sync.py','profile_header.py','profile_media.py','stack_tooltips.py','web/index.html',
-          'web/app.js','event_alerts.py','ingredient_catalog.py','web/ingredient-finder.js','web/ingredient-finder.css','web/completion-tracker.js','data/plan.json','data/full-cart.json','data/cart-1-103.json')
+          'web/app.js','event_alerts.py','ingredient_catalog.py','web/ingredient-finder.js','web/ingredient-finder.css','account_overview.py','web/account-overview.js','web/account-overview.css','web/completion-tracker.js','data/plan.json','data/full-cart.json','data/cart-1-103.json')
 SKIP={'wynn_update.py','install-sync-countdown.py','market_tracker.py'}
 
 
@@ -33,7 +33,7 @@ def build(root, output, tag):
     for rel,p in paths.items():
         if not p.is_file() or p.is_symlink() or any(parent.is_symlink() for parent in p.parents if parent!=root and root in parent.parents):
             raise SystemExit(f'Invalid release file: {rel}')
-        if p.name in ('state.json','background-media.json','stack-sizes.json','repository.json','github-token','api-token.json','wynnventory-key.json','quest-catalog-cache.json','launch-options.json') or p.suffix in ('.pem','.key'):
+        if p.name in ('state.json','background-media.json','stack-sizes.json','repository.json','github-token','api-token.json','wynnventory-key.json','quest-catalog-cache.json','launch-options.json') or p.name.endswith('-account-storage.json') or p.suffix in ('.pem','.key'):
             raise SystemExit(f'Local config or credential file not permitted: {rel}')
     output.mkdir(parents=True,exist_ok=True)
     name = f'wynn-companion-dashboard-{tag}.zip'

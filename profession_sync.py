@@ -17,6 +17,7 @@ from wynn_api import ApiCooldown
 
 ROOT=pathlib.Path(__file__).resolve().parent
 PROFESSIONS=('alchemism','armouring','cooking','jeweling','scribing','tailoring','weaponsmithing','woodworking')
+GATHERING=('farming','fishing','mining','woodcutting')
 API='https://api.wynncraft.com/v3/player/'
 DEFAULT_INTERVAL=20
 MIN_INTERVAL=10
@@ -61,7 +62,7 @@ def normalize_profile(raw):
         profs={}
         source=ch.get('professions')
         if isinstance(source,dict):
-            for name in PROFESSIONS:
+            for name in (*PROFESSIONS,*GATHERING):
                 p=source.get(name)
                 if not isinstance(p,dict):continue
                 lev=as_int(p.get('level'),1,132)
@@ -71,7 +72,9 @@ def normalize_profile(raw):
         chars[uid]={'uuid':uid,'type':str(ch.get('type') or 'Unknown')[:40],
                     'reskin':str(ch.get('reskin') or '')[:40],
                     'nickname':str(ch.get('nickname') or '')[:80],
-                    'combatLevel':as_int(ch.get('level'),1,132),'professions':profs}
+                    'combatLevel':as_int(ch.get('level'),1,132),
+                    'professions':{k:v for k,v in profs.items() if k in PROFESSIONS},
+                    'gathering':{k:v for k,v in profs.items() if k in GATHERING}}
     if not chars:raise ApiProblem('No publicly accessible characters found.',120)
     return {'username':str(raw.get('username') or '')[:80],
             'playerUuid':optional_uuid(raw.get('uuid')),

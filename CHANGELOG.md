@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5
+- Account overview with all API-visible characters, combat and profession levels, completion counters, and local tracked-stock captures.
+- One confirmed inventory snapshot per character, one shared-bank cache per account and Minecraft instance, and an explicitly unassigned character-bank cache.
+- Search captured crafting stock by item and location. No extra API calls, bank scans, or Fabric changes. Full arbitrary-item bank contents and page attribution require a future bridge update.
+
 ## 0.3.4
 - Remove gathering contracts and Wynnventory market integration; keep unrelated local data and credentials.
 - Favorite-only scheduled World Event alerts with native Linux or browser notification delivery, configurable lead time, and persistent occurrence deduplication.

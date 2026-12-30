@@ -254,3 +254,34 @@ For a developer local run without contacting GitHub:
 ```bash
 python3 completion_tracker.py --no-browser
 ```
+
+### Account overview (0.3.5)
+
+Open **Account overview** in the sidebar. It displays every character on the
+synced Wynncraft profile, regardless of the selected profession tracker, with
+combat level, available crafting/gathering levels and completion counters.
+There are no additional external API requests: it reuses the existing sync.
+
+**Capture tracked storage:** join a Wynncraft world with the intended character.
+Wait for the API to show that character as active and for a fresh bridge poll.
+Check the confirmation box and click **Capture storage**. Repeat on each character.
+This is deliberately explicit because the old bridge cannot verify the character
+UUID locally. The game account must match the synced profile. Cached inventories
+remain available when the game is closed. They are stored locally beside the
+dashboard state in `<state-stem>-account-storage.json`, isolated by player UUID
+and Minecraft instance. If the bridge has a bank cache, the shared and unassigned
+character-bank caches are replaced once, rather than added to each character.
+If no bank cache is available, the previous bank snapshot remains visible with
+its original capture date.
+
+**Tracked item finder:** search stock across the confirmed snapshots or choose
+the current bridge (unassigned) to view live exported counts. Zero and unknown
+are different. This is an overview of **tracked materials and ingredients**,
+not every equipment/item slot in Minecraft. The old bridge does not expose bank
+page numbers or character-bank ownership, and WynnExtras' cached pages may be
+incomplete; those counts are not assigned to individual characters. Do not sum
+stock from separate capture dates into a verified live total.
+
+No mod update is required for this release. The existing launcher/updater
+continues to work. A future full-bank feature will need a verified WynnExtras
+cache interface and a companion bridge update.
