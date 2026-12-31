@@ -318,6 +318,8 @@ class SyncedDashboard(BASE_DASHBOARD):
                 # file is required to change characters once manual progress exists.
                 if s.get('boundCharacter') and character!=s['boundCharacter'] and (self.data['ledger'] or self.data['closed'] or self.data['manual']):
                     raise ValueError('This dashboard contains progress for a different character. Start a separate dashboard with --state for the other character.')
+                if character!=s.get('selectedCharacter'):
+                    self.data['detection']={'mode':'off','stage':'','ingredient':'','slots':6};self.data['pending']=[];self.prev=None
                 s['selectedCharacter']=character
                 self._verified_from_selected()
             elif kind=='profession_options':

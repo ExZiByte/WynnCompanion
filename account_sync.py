@@ -10,6 +10,7 @@ import uuid
 from urllib.parse import urlsplit
 
 import server as app
+from crafting_plan import project
 import profession_sync as ps
 import navigation_sync as nav
 
@@ -26,29 +27,19 @@ def character_label(c):
     return (c.get('nickname') or c.get('reskin') or c.get('type') or 'Character') + (
         ' · Lv. '+str(c['combatLevel']) if c.get('combatLevel') is not None else '')+' · '+c['uuid'][:8]
 
-def character_plan(levels,ledger,closed):
-    """Use the same stage caps and ingredient accounting as the original tracker."""
-    used=collections.defaultdict(collections.Counter)
-    crafts=collections.Counter()
+def character_plan(levels,ledger,closed,replacements=None):
+    """Use the shared immutable guide projection for the account view."""
+    logs=collections.defaultdict(list)
     for log in ledger:
-        if log.get('stage') not in app.STAGES:continue
-        crafts[log['stage']]+=log['count']
-        used[log['stage']].update(log['consumed'])
+        if log.get('stage') in app.STAGES:logs[log['stage']].append(log)
     auto=ps.auto_closed(app.PLAN,levels)
-    manual=set(closed); effective=manual|auto
-    totals=collections.Counter()
-    stages=[]
+    manual=set(closed);effective=manual|auto
+    totals=collections.Counter();stages=[]
     for s in app.PLAN:
-        rem={}
-        for item in s['materials']+s['ingredients']:
-            k=item['key']
-            rem[k]=0 if s['id'] in effective else max(0,item['total']-used[s['id']][k])
-            totals[k]+=rem[k]
-        stages.append({'id':s['id'],'profession':s['profession'],'start':s['start'],'end':s['end'],
-                       'recipe':s['recipe'],'crafts':s['crafts'],'logged':crafts[s['id']],
-                       'apiClosed':s['id'] in auto,'manualClosed':s['id'] in manual,
-                       'closed':s['id'] in effective,'remaining':rem})
-    return totals,stages,sum(crafts.values())
+        view,_,names=project(s,logs[s['id']],s['id'] in effective,(replacements or {}).get(s['id']))
+        totals.update(view['remaining'])
+        stages.append({**view,'apiClosed':s['id'] in auto,'manualClosed':s['id'] in manual,'itemNames':names})
+    return totals,stages,sum(x['count'] for ls in logs.values() for x in ls)
 
 class AccountDashboard(BASE_DASHBOARD):
     def __init__(self,path):
@@ -146,7 +137,12 @@ class AccountDashboard(BASE_DASHBOARD):
                       'levels':copy.deepcopy(levels),'missingProfessions':[p for p in ps.PROFESSIONS if p not in levels],
                       'remaining':None,'closedStages':None,'loggedCrafts':None}
                 if available:
-                    req,stages,logged=character_plan(levels,logs,closed)
+                    req,stages,logged=character_plan(levels,logs,closed,self.substitutions() if primary else None)
+                    for stage in stages:
+                        for key,name in stage['itemNames'].items():
+                            if key not in result_rows:
+                                typ,tier,id=key.split(':',2)
+                                result_rows[key]={'key':key,'id':id,'type':typ,'tier':int(tier),'name':name,'base':0,'required':0,'breakdown':[]}
                     info.update(remaining=sum(req.values()),closedStages=sum(x['closed'] for x in stages),loggedCrafts=logged)
                     if cid in selected:
                         for key,n in req.items():
@@ -212,7 +208,7 @@ class AccountDashboard(BASE_DASHBOARD):
                 a['selected']=list(dict.fromkeys(ids))
             elif action in ('stock','use_live'):
                 key=p.get('key')
-                if key not in ITEM_KEYS:raise ValueError('Unknown plan item.')
+                if key not in ITEM_KEYS and key not in {s['key'] for s in self.substitutions().values()}:raise ValueError('Unknown plan item.')
                 if action=='stock':a['stockOverrides'][key]=app.integer(p.get('value'))
                 else:a['stockOverrides'].pop(key,None)
             elif action in ('log','close','undo'):

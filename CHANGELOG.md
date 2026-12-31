@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.8
+- Smart ingredient substitution: per-bracket server-validated before/after previews, manual craft estimates or measured XP targets, one to six identical ingredients per craft.
+- Recalculate shopping list, craft recording, material quantities, exports and the primary account character; preserve immutable guide and actual craft history.
+- Easy farming default, measured material efficiency, original-guide ranking, per-character browser blacklist and persistent bracket lock, restore and undo controls.
+- Register unfamiliar ingredients in the standard independent bridge tracking file without touching the WynnExtras GUI cart. Existing Fabric bridge and launcher remain compatible.
+- Measured estimates only; API completion retires brackets, but partial level XP is not automatically converted.
+
+## 0.3.7
+- Advisory Ingredient optimizer with a shortcut on each selected crafting bracket.
+- Compare original guide ingredients against official profession- and recipe-level-compatible alternatives. Stock-first, higher tier/level, recorded drop locations and measured XP/hour ranking.
+- Save like-for-like six-ingredient, Tier 1, unboosted craft and farming samples per character/recipe level in the browser; optional target XP generates estimated crafts, materials, ingredients and time.
+- Shared ingredient catalog and existing beacon dialog; no extra API per candidate, no guide/cart rewrites or bridge changes.
+
 ## 0.3.6
 - Standalone Material finder for all four gathering professions, with 112 documented material outputs plus additional material entries returned by the public item database.
 - Name/alias, gathering and crafting profession, material type, quality tier, gathering-level and recorded-node filters.

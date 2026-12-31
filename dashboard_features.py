@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 import content_sources as cs
 import event_alerts as ea
+import ingredient_substitutions as substitutions
 from ingredient_catalog import Catalog
 from material_catalog import MaterialCatalog
 from account_overview import AccountOverview
@@ -16,7 +17,7 @@ import server as app
 from wynn_api import WynnApi, config_dir, safe_write
 
 ROOT=pathlib.Path(__file__).resolve().parent
-INJECT=b'<link rel="stylesheet" href="/world-events.css"><script src="/world-events.js" defer></script><link rel="stylesheet" href="/ingredient-finder.css"><script src="/ingredient-finder.js" defer></script><script src="/material-finder.js" defer></script><link rel="stylesheet" href="/account-overview.css"><script src="/account-overview.js" defer></script>'
+INJECT=b'<link rel="stylesheet" href="/world-events.css"><script src="/world-events.js" defer></script><link rel="stylesheet" href="/ingredient-finder.css"><script src="/ingredient-finder.js" defer></script><script src="/material-finder.js" defer></script><link rel="stylesheet" href="/ingredient-optimizer.css"><script src="/ingredient-optimizer.js" defer></script><link rel="stylesheet" href="/account-overview.css"><script src="/account-overview.js" defer></script>'
 def extend(BaseDashboard,BaseHandler):
     class ExpandedDashboard(BaseDashboard):
         def __init__(self,path):
@@ -50,6 +51,7 @@ def extend(BaseDashboard,BaseHandler):
             r=super().report()
             r['wynnApi']=self.api.report()
             r['worldEventAlerts']=self.event_alerts.status()
+            with self.lock:r['ingredientPlan']=substitutions.status(self)
             return r
         def completion_report(self):
             r=super().completion_report()
@@ -105,7 +107,7 @@ def extend(BaseDashboard,BaseHandler):
             return super().send_bytes(body,content_type,code)
         def do_GET(self):
             route=urlsplit(self.path).path
-            if route not in ('/api/world-events','/api/wynn-auth','/world-events.js','/world-events.css','/api/ingredients','/api/materials','/material-finder.js','/ingredient-finder.js','/ingredient-finder.css','/api/account-overview','/account-overview.js','/account-overview.css'):
+            if route not in ('/api/world-events','/api/wynn-auth','/world-events.js','/world-events.css','/api/ingredients','/api/materials','/material-finder.js','/ingredient-optimizer.js','/ingredient-optimizer.css','/ingredient-finder.js','/ingredient-finder.css','/api/account-overview','/account-overview.js','/account-overview.css'):
                 return super().do_GET()
             if not self.allowed():return self.send_json({'error':'Local access only'},403)
             if route=='/api/world-events':return self.send_json(self.server.dashboard.events_report())
@@ -117,7 +119,7 @@ def extend(BaseDashboard,BaseHandler):
             except OSError:return self.send_json({'error':'Asset unavailable'},404)
         def do_POST(self):
             route=urlsplit(self.path).path
-            routes=('/api/wynn-auth','/api/world-events/settings','/api/world-events/beacon','/api/world-events/alerts','/api/completion/import-catalog','/api/account-overview/capture')
+            routes=('/api/wynn-auth','/api/world-events/settings','/api/world-events/beacon','/api/world-events/alerts','/api/completion/import-catalog','/api/account-overview/capture','/api/ingredient-plan')
             if route not in routes:return super().do_POST()
             if not self.allowed():return self.send_json({'error':'Local access only'},403)
             if self.headers.get('Content-Type','').split(';')[0]!='application/json':return self.send_json({'error':'JSON required'},415)
@@ -126,6 +128,7 @@ def extend(BaseDashboard,BaseHandler):
                 p=json.loads(self.rfile.read(n))
                 if not isinstance(p,dict):raise ValueError('Expected JSON object.')
                 d=self.server.dashboard
+                if route=='/api/ingredient-plan':return self.send_json(substitutions.action(d,p))
                 if route=='/api/account-overview/capture':return self.send_json(d.overview.capture(p))
                 if route=='/api/wynn-auth':return self.send_json(d.auth_action(p))
                 if route=='/api/world-events/settings':return self.send_json(d.event_interval(p.get('intervalSeconds')))

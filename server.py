@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, collections, copy, json, os, pathlib, re, threading, time, unicodedata, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
+from crafting_plan import project
 ROOT=pathlib.Path(__file__).resolve().parent
 PLAN=json.loads((ROOT/'data/plan.json').read_text())
 STAGES={x['id']:x for x in PLAN}
@@ -86,13 +87,40 @@ class Dashboard:
             except (OSError,ValueError): print('Could not read saved dashboard state; using initial list.')
         self.live={'status':'offline','message':'Connect a Minecraft instance or import a cart.','bankCacheAvailable':False,'bankCachePossiblyIncomplete':False}
         self.prev=None; self.last_sample=None; self.last_file_cart=None; self.revision=0
+        self._guide_signatures={cap:{e['key']:e['base'] for e in parse_cart(doc)} for cap,doc in ((117,FULL),(103,EARLY))}
         self.plan_totals=collections.Counter()
         for s in PLAN:
             for i in s['materials']+s['ingredients']: self.plan_totals[i['key']]+=i['total']
+    def optimizer_owner(self):
+        # Bound character UUID remains available through temporary API failures.
+        sync=self.data.get('professionSync',{})
+        return sync.get('boundCharacter') or 'local'
+    def optimizer_cap(self):
+        if self.data.get('mode')!='import':return 0
+        signature={e['key']:e['base'] for e in self.data['cart']}
+        return next((cap for cap,sig in self._guide_signatures.items() if signature==sig),0)
+    def substitutions(self):
+        cap=self.optimizer_cap()
+        if not cap:return {}
+        state=self.data.get('ingredientSubstitutionsV1',{}).get(self.optimizer_owner(),{})
+        return {k:v for k,v in state.get('stages',{}).items() if k in STAGES and STAGES[k]['end']<=cap}
+    def recipe_stage(self,stage):
+        if stage not in STAGES:return None
+        s=STAGES[stage];replacement=self.substitutions().get(stage)
+        if not replacement:return s
+        return {**s,'ingredients':[{'key':replacement['key'],'name':replacement['name'],'perCraft':replacement['slots']}]}
+    def validate_recipe(self,stage,ingredient,slots):
+        replacement=self.substitutions().get(stage)
+        if replacement and (ingredient!=replacement['key'] or slots!=replacement['slots']):
+            raise ValueError('Use the selected ingredient and slot count, or change/restore the crafting plan first.')
+        return recipe_inputs(self.recipe_stage(stage),ingredient,slots)
     def save(self):
         atomic_json(self.path,self.data); self.revision+=1
     def use_cart(self,rows,name):
+        changed=self.data['cart']!=rows
         self.data['cart']=rows; self.data['cartName']=name
+        if changed:
+            self.data['detection']={'mode':'off','stage':'','ingredient':'','slots':6};self.data['pending']=[];self.prev=None
     def connect(self,path):
         self.data['instance']=str(pathlib.Path(path).expanduser().resolve()) if path.strip() else ''
         self.prev=None; self.last_sample=None; self.last_file_cart=None
@@ -156,9 +184,10 @@ class Dashboard:
         self.prev=(counts,timestamp,cartpath)
         if d['mode']=='off' or not prev or prev[2]!=cartpath or timestamp-prev[1]>15000 or timestamp<=prev[1] or d['stage'] in self.data['closed']: return
         old=prev[0]
-        stage=STAGES.get(d['stage'])
+        stage=self.recipe_stage(d['stage'])
         if not stage:return
-        req=recipe_inputs(stage,d['ingredient'],d['slots'])
+        try:req=self.validate_recipe(d['stage'],d['ingredient'],d['slots'])
+        except ValueError:return
         if any(k not in counts or k not in old for k in req): return
         ratios=[]
         for k,n in req.items():
@@ -174,39 +203,49 @@ class Dashboard:
         if d['mode']=='auto': self.record(p,'Inferred from inventory')
         else: self.data['pending'].append(p); self.data['pending']=self.data['pending'][-100:]
     def record(self,p,source='Manual'):
-        stage=STAGES.get(p.get('stage'))
+        stage=self.recipe_stage(p.get('stage'))
         if stage is None: raise ValueError('Select a crafting stage.')
         if stage['id'] in self.data['closed']: raise ValueError('Reopen this stage before logging more crafts.')
         n=integer(p.get('count'),1,1000000)
         slots=integer(p.get('slots',6),0,6); ingredient=str(p.get('ingredient') or '')
         if slots and not ingredient: raise ValueError('Select an ingredient or choose 0 slots.')
-        req=recipe_inputs(stage,ingredient,slots)
+        req=self.validate_recipe(stage['id'],ingredient,slots)
         consumed={k:integer(q*n) for k,q in req.items()}
         debits={}
         for k,q in consumed.items():
             if k in self.data['manual']:
                 debit=min(self.data['manual'][k],q); self.data['manual'][k]-=debit; debits[k]=debit
         log={'id':uuid.uuid4().hex,'stage':stage['id'],'count':n,'ingredient':ingredient,'slots':slots,'consumed':consumed,'manualDebits':debits,'source':source,'time':int(time.time()*1000)}
+        if stage['id'] in self.substitutions():
+            log.update(optimized=True,ingredientName=stage['ingredients'][0]['name'])
         self.data['ledger'].append(log)
         # A manual completion is not also automatically inferred from the same snapshot.
         if source=='Manual': self.prev=None
         return log
     def report(self):
         with self.lock:
-            used=collections.defaultdict(collections.Counter); craft_counts=collections.Counter()
+            logs=collections.defaultdict(list); craft_counts=collections.Counter()
             for log in self.data['ledger']:
-                craft_counts[log['stage']]+=log['count']; used[log['stage']].update(log['consumed'])
+                craft_counts[log['stage']]+=log['count'];logs[log['stage']].append(log)
             reductions=collections.Counter(); stage_data=[]
-            closed=set(self.data['closed'])
+            closed=set(self.data['closed']); overrides=self.substitutions();cap=self.optimizer_cap()
+            cart={e['key']:dict(e) for e in self.data['cart']}
             for stage in PLAN:
-                remain={}
-                for i in stage['materials']+stage['ingredients']:
-                    consumed=min(i['total'],used[stage['id']][i['key']])
-                    deduct=i['total'] if stage['id'] in closed else consumed
-                    reductions[i['key']]+=deduct; remain[i['key']]=i['total']-deduct
-                stage_data.append({**stage,'logged':craft_counts[stage['id']],'closed':stage['id'] in closed,'remaining':remain})
+                replacement=overrides.get(stage['id'])
+                visible,totals,names=project(stage,logs[stage['id']],stage['id'] in closed,replacement)
+                if replacement:
+                    for item in stage['materials']+stage['ingredients']:
+                        cart[item['key']]['base']-=item['total']
+                    for k,n in totals.items():
+                        if k not in cart:
+                            typ,tier,id=k.split(':',2)
+                            cart[k]={'key':k,'id':id,'name':names.get(k,id),'type':typ,'tier':int(tier),'base':0}
+                        cart[k]['base']+=n
+                if not cap or stage['end']<=cap:
+                    for k,n in totals.items():reductions[k]+=n-visible['remaining'].get(k,0)
+                stage_data.append(visible)
             rows=[]; livecounts=self.data['lastCounts']; manual=self.data['manual']
-            for e in self.data['cart']:
+            for e in sorted(cart.values(),key=lambda x:(x['name'].casefold(),x['type'],x['tier'])):
                 k=e['key']; reduction=min(e['base'],reductions[k]); rem=e['base']-reduction
                 lc=livecounts.get(k)
                 have=manual.get(k,lc['total'] if lc else 0)
@@ -219,7 +258,7 @@ class Dashboard:
             action=p.get('action')
             if action=='count':
                 k=str(p.get('key'))
-                if k not in {e['key'] for e in self.data['cart']}: raise ValueError('Unknown item.')
+                if k not in {e['key'] for e in self.report()['rows']}: raise ValueError('Unknown item.')
                 self.data['manual'][k]=integer(p.get('value'))
             elif action=='use_live': self.data['manual'].pop(str(p.get('key')),None)
             elif action=='import':
@@ -231,7 +270,7 @@ class Dashboard:
                 self.data['mode']='import'
             elif action=='mode':
                 if p.get('mode') not in ('import','follow'):raise ValueError('Invalid mode.')
-                self.data['mode']=p['mode']; self.last_sample=None; self.last_file_cart=None; self.prev=None
+                self.data['mode']=p['mode']; self.data['detection']={'mode':'off','stage':'','ingredient':'','slots':6};self.data['pending']=[]; self.last_sample=None; self.last_file_cart=None; self.prev=None
             elif action=='connect': self.connect(str(p.get('path','')))
             elif action=='log': self.record(p)
             elif action=='close_stage':
@@ -253,7 +292,7 @@ class Dashboard:
                 if mode!='off':
                     if stage not in STAGES:raise ValueError('Select a stage.')
                     if slots and not ingredient:raise ValueError('Select an ingredient.')
-                    recipe_inputs(STAGES[stage],ingredient,slots)
+                    self.validate_recipe(stage,ingredient,slots)
                 self.data['detection']={'mode':mode,'stage':stage,'ingredient':ingredient,'slots':slots};self.prev=None
             elif action in ('confirm','dismiss'):
                 pend=next((x for x in self.data['pending'] if x['id']==p.get('id')),None)

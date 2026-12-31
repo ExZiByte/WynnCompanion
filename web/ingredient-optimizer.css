@@ -1,0 +1,25 @@
+.wio-info{font-size:12px;color:var(--muted);padding:12px 17px;line-height:1.5}
+.wio-guide-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 17px;border-bottom:1px solid var(--border)}
+.wio-guide-row small,.wio-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.wio-row{display:grid;grid-template-columns:minmax(140px,1.4fr) minmax(75px,.65fr) minmax(95px,.9fr) minmax(80px,.65fr) minmax(110px,1fr) minmax(160px,1.2fr);align-items:center;gap:10px;padding:12px 17px;border-bottom:1px solid var(--border)}
+.wio-row>div{min-width:0}.wio-row strong{overflow-wrap:anywhere;font-size:14px}
+.wio-head{font-size:11px;color:var(--muted);font-weight:650;background:var(--panel2)}
+.wio-row:hover{background:var(--panel2)}.wio-row .button-row{gap:6px}
+.wio-measure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wio-craft-link{padding:0 18px 16px}.wio-craft-link button{white-space:normal}
+.wio [data-wio="measurement"]{scroll-margin-top:80px}
+@media(max-width:1100px){.wio-row{grid-template-columns:1.4fr .7fr .9fr .8fr 1fr;gap:8px}.wio-row .button-row{grid-column:1/-1}.wio-head span:last-child{display:none}}
+@media(max-width:660px){.wio-row{grid-template-columns:1fr 1fr}.wio-head{display:none}.wio-row>div:first-child{grid-column:1/-1}.wio-measure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wio-plan-current{padding:0 17px 14px}
+.wio-active{border:1px solid var(--border);background:var(--panel2);padding:12px;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.wio-active small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.wio-preferences{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 17px 6px;gap:10px;color:var(--muted);font-size:12px}
+.wio-check{display:flex!important;align-items:center;gap:8px;margin-top:12px;font-size:13px}
+.wio-check input,.wio-preferences input{width:auto!important}
+.wio-undo{margin-top:10px}
+.wio-preview{margin-top:16px;overflow-x:auto}
+.wio-preview table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;text-align:right;white-space:nowrap}
+.wio-preview th,.wio-preview td{border-bottom:1px solid var(--border);padding:10px;text-align:right}
+.wio-preview th:first-child{text-align:left;white-space:normal}
+.wio-preview thead{color:var(--muted);background:var(--panel2)}
+.wio [data-wio="substitution"]{scroll-margin-top:80px}

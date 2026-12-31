@@ -175,6 +175,11 @@ class Navigation:
     def resolve(self,key):
         if not isinstance(key,str):raise ValueError('Unknown item.')
         if key in ITEMS:return ITEMS[key],None
+        if key.startswith('INGREDIENT:'):
+            for row in self.dashboard.substitutions().values():
+                if row['key']==key:
+                    catalog=getattr(self.dashboard,'ingredients',None)
+                    return row['name'],catalog.item(row['catalogKey']) if catalog else None
         if key.startswith('material:'):
             catalog=getattr(self.dashboard,'materials',None)
             row=catalog.item(key) if catalog else None

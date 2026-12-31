@@ -313,3 +313,116 @@ The item catalog is shared with Ingredient finder, and the gathering-map
 cache is loaded lazily for materials and refreshed at most hourly on success.
 The bundled material reference remains searchable if an API request fails.
 No in-game bridge changes or new launcher are required.
+
+### Ingredient optimizer (0.3.7)
+
+Open **Ingredient optimizer**, or click **Change ingredient / compare alternatives**
+in Crafting tracker. Comparison alone does not change your shopping requirements
+or craft ledger; use the explicit substitution preview and Apply button below. Choose a bracket and enter
+the lower level of the actual selected recipe range. The list conservatively
+includes only catalog ingredients usable in that profession and with required
+level no higher than the entered recipe level.
+
+The guide audit shows whether each specified ingredient uniquely matches the
+catalog and is eligible. Rank alternatives by known tracked stock (reserving
+current-cart requirements for other brackets), higher tier then higher level,
+recorded drop locations, or measured XP/hour. Missing stock or recipe metadata
+is not zero, and cached bank stock can be incomplete. Location counts are not
+drop rates. Use the existing location/beacon dialog to investigate.
+
+For the measured ranking use **Measure** on an ingredient. Test a small batch
+with six identical ingredients, the same recipe range, Tier 1 materials and
+no XP/speed bombs or changing XP bonuses. Enter total crafting XP, sample craft
+count, actual collected units and elapsed farming time, mean crafting seconds
+per craft, and mean material acquisition seconds per craft (0 if already
+stocked). The app calculates:
+
+- XP/craft = total XP / test crafts.
+- Ingredients/min = collected units / farm minutes.
+- Sustained seconds/craft = crafting seconds + material acquisition seconds +
+  6 × 60 / ingredients/min.
+- Measured XP/hour = XP/craft × 3600 / sustained seconds/craft.
+
+If you enter target XP, the app estimates crafts (rounded up), required six-slot
+ingredients, recipe material units, and total sustained acquisition/craft time
+from each measured sample, assuming repeatable yields. Measurements are stored
+in this browser's local storage, separated by synced account, selected
+character, bracket, exact recipe level and ingredient. Measurements do not follow you
+to another browser; applying a substitution saves the selected estimate in the server state. Verify the in-game active
+character and recipe before testing. Small samples and changed locations or XP
+bonuses can produce misleading rates.
+
+Higher tier and ingredient level can improve XP, but no verified universal
+current XP formula or farm-yield model is assumed. Keep the existing leveling
+guide as a fallback until you have measured a better route. The page reuses
+the official ingredient catalog cache and existing navigator. No Fabric
+rebuild needed.
+
+
+### Smart ingredient substitution (0.3.8)
+
+The optimizer now supports replacing the outstanding portion of one bracket
+at a time. Keep the original 1–117 or 1–103 bundled cart in **Independent
+plan** mode (Settings). Custom or already-reduced carts and following the
+WynnExtras GUI cart remain comparison-only. The immutable bundled guide
+and existing craft history are retained.
+
+1. Select the bracket in Crafting tracker and click **Change ingredient /
+   compare alternatives**.
+2. Use Easy farming (default), fastest leveling (measured XP/hour), existing
+   stock, minimum materials (measured XP/craft), original guide first, or the
+   existing tier/location sort modes. Easy farming prioritizes a fully
+   covered batch, then measured acquisition time, available stock and
+   recorded drops. Unmeasured rates stay unverified; location count is
+   only a convenience proxy. The blacklist and selected sorting mode
+   persist in this browser per account/character.
+3. Click **Change ingredient** on a compatible candidate. Enter an estimated
+   number of remaining crafts (1–6 copies of the same ingredient per craft),
+   or save a six-copy XP sample and enter the remaining XP target. The measured
+   mode rounds remaining XP / measured XP per craft upward. The starting
+   bracket recipe's Tier 1 material quantities are used; a higher recipe
+   level requires API-confirmed unlocking and manual confirmation of
+   identical material quantities.
+4. **Preview shopping list** shows before/after crafts, ingredients, refined
+   materials and affected aggregate shopping-list deficits (unknown stock
+   conservatively counts as unacquired). **Apply substitution** persists
+   the choice only after the server revalidates the preview and ingredient.
+   If the ledger/stock/recipe changed, refresh the preview before applying.
+5. Crafting tracker selects the substituted ingredient and slot count. Record
+   crafts normally; the remaining inputs decrease, and undoing logs restores
+   them. Closing a bracket manually or through the profession level API
+   retires its outstanding requirements. Changing a recipe stops the old
+   inventory-based detector and dismisses its stale suggestions; reenable
+   it from Crafting tracker as needed.
+6. The current substitution can be locked/unlocked, restored to the original
+   guide or undone one plan change at a time. Restoring the guide credits
+   crafts already recorded with replacement ingredients; it does not change
+   their historical consumption. Plans are scoped to the bound character
+   UUID (or the local unbound plan) and remain stored while incompatible
+   carts are active. Bind the intended character before applying substitutions.
+   The account planner uses the active substitutions for the primary
+   character; other characters use their original guide plans.
+
+**Live stock:** existing independent bridge 0.1.4 reads
+`config/wynncompanion/tracked_items.json` on its normal polling interval.
+If the observed bridge is using that standard local file, a new ingredient
+is appended once as a nonzero counting entry (not a shopping requirement).
+The original file is backed up to `tracked_items.before-optimizer.json`.
+Neither the WynnExtras GUI cart nor the original dashboard cart is modified.
+The new entry can remain tracked even if a substitution is undone. If the file
+is absent, non-standard, or the game is not connected, click **Refresh live
+tracking** after connecting or set an on-hand count manually. Hidden bank
+pages remain unverified. The next bridge snapshot supplies counts; no
+additional Wynncraft requests, mod rebuild or polling-frequency increase
+is required.
+
+**Estimate limitations:** the original guide is not an exact XP formula and
+crafting XP varies by recipe and other factors. See the
+[official crafting documentation](https://wynncraft.wiki.gg/wiki/Crafting).
+Within-bracket API XP percentages are not converted into absolute XP by
+this release; update the remaining XP estimate when necessary. Confirmed
+bracket completion and recorded craft counts recalculate requirements
+automatically. Mixed ingredients within one craft, a verified universal XP
+formula, configurable multi-factor weights, user-defined stock reserves,
+consolidated farming routes and multi-character optimization are subsequent
+work, not claims of this release.
