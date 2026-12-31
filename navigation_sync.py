@@ -14,7 +14,7 @@ MAX=8_000_000
 ITEMS={i['key']:i['name'] for s in app.PLAN for i in s['materials']+s['ingredients']}
 # The API uses the same resource identifier for these differently named gathering materials.
 AMBIGUOUS={'DERNIC','MOLTEN'}
-SUFFIXES={'oil','meat','wood','paper','ingot','gem','string','grains'}
+SUFFIXES={'oil','meat','wood','plank','paper','ingot','gem','string','grain','grains'}
 
 def coord(n,low,high):
     if isinstance(n,bool) or not isinstance(n,(int,float)) or not math.isfinite(n) or int(n)!=n or not low<=n<=high:
@@ -175,13 +175,31 @@ class Navigation:
     def resolve(self,key):
         if not isinstance(key,str):raise ValueError('Unknown item.')
         if key in ITEMS:return ITEMS[key],None
+        if key.startswith('material:'):
+            catalog=getattr(self.dashboard,'materials',None)
+            row=catalog.item(key) if catalog else None
+            if not row:raise ValueError('Unknown crafting material.')
+            return row['name'],row
         catalog=getattr(self.dashboard,'ingredients',None)
         row=catalog.item(key) if catalog else None
         if not row:raise ValueError('Unknown item; load the ingredient catalog first.')
         return row['name'],row
     def locations(self,key):
-        name,row=self.resolve(key);material=key.startswith('MATERIAL:')
-        if row and row['locations']:
+        name,row=self.resolve(key);material=key.startswith(('MATERIAL:','material:'))
+        if key.startswith('material:'):
+            if row['locations'] is None:
+                self.dashboard.materials.nodes.ensure()
+                raise ValueError('Gathering map is loading or unavailable. Wait for the Material finder to update.')
+            loc,warning=row['locations'],row['warning']
+        elif material and getattr(self.dashboard,'materials',None) and self.dashboard.materials.nodes.snapshot()['data'] is not None:
+            # Reuse the finder map for shopping-list material requests when loaded.
+            from material_catalog import identity
+            material_row=self.dashboard.materials.item(identity(name))
+            if material_row is not None:
+                loc,warning=material_row['locations'],material_row['warning']
+            else:
+                raw=self.lookup.fetch('map/gathering-nodes','MAP');loc,warning=gather_locations(raw,name)
+        elif row and row['locations']:
             loc,warning=row['locations'],''
         else:
             raw=self.lookup.fetch('map/gathering-nodes','MAP') if material else self.lookup.fetch('item/search/'+quote(name,safe=''),'ITEMS')

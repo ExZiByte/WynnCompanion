@@ -4,6 +4,7 @@ import re
 
 import content_sources as cs
 import navigation_sync as nav
+from material_catalog import normalize_materials
 
 def clean(value,limit=180):
     return value.strip()[:limit] if isinstance(value,str) else ''
@@ -69,12 +70,12 @@ class Catalog:
             results=raw.get('results')
             if type(pages) is int and pages>1 and type(count) is int and isinstance(results,(list,dict)) and len(results)<count:
                 raise ValueError('Wynncraft returned a partial catalog instead of fullResult.')
-        return normalize(raw)
+        return {**normalize(raw),**normalize_materials(raw)}
     def report(self):
         self.source.ensure();s=self.source.snapshot()
         data=s['data']
-        rows=sorted(({k:v for k,v in row.items() if k!='locations'} for row in data.values()),key=lambda x:(x['name'].casefold(),x['key'])) if data else []
+        rows=sorted(({k:v for k,v in row.items() if k!='locations'} for key,row in data.items() if key.startswith('ingredient:')),key=lambda x:(x['name'].casefold(),x['key'])) if data else []
         return {**s,'data':rows,'loaded':data is not None,'total':len(rows)}
     def item(self,key):
         data=self.source.snapshot()['data'] or {}
-        return data.get(key)
+        return data.get(key) if isinstance(key,str) and key.startswith('ingredient:') else None

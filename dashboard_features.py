@@ -9,13 +9,14 @@ from urllib.parse import urlsplit
 import content_sources as cs
 import event_alerts as ea
 from ingredient_catalog import Catalog
+from material_catalog import MaterialCatalog
 from account_overview import AccountOverview
 import profession_sync as ps
 import server as app
 from wynn_api import WynnApi, config_dir, safe_write
 
 ROOT=pathlib.Path(__file__).resolve().parent
-INJECT=b'<link rel="stylesheet" href="/world-events.css"><script src="/world-events.js" defer></script><link rel="stylesheet" href="/ingredient-finder.css"><script src="/ingredient-finder.js" defer></script><link rel="stylesheet" href="/account-overview.css"><script src="/account-overview.js" defer></script>'
+INJECT=b'<link rel="stylesheet" href="/world-events.css"><script src="/world-events.js" defer></script><link rel="stylesheet" href="/ingredient-finder.css"><script src="/ingredient-finder.js" defer></script><script src="/material-finder.js" defer></script><link rel="stylesheet" href="/account-overview.css"><script src="/account-overview.js" defer></script>'
 def extend(BaseDashboard,BaseHandler):
     class ExpandedDashboard(BaseDashboard):
         def __init__(self,path):
@@ -33,6 +34,7 @@ def extend(BaseDashboard,BaseHandler):
             self.events=cs.Source(lambda:cs.normalize_events(self.api.get('map/world-events')),interval)
             self.event_alerts=ea.EventAlerts(self)
             self.ingredients=Catalog(self.api)
+            self.materials=MaterialCatalog(self.api,self.ingredients)
             self.overview=AccountOverview(self)
         def refresh(self):
             super().refresh()
@@ -103,13 +105,14 @@ def extend(BaseDashboard,BaseHandler):
             return super().send_bytes(body,content_type,code)
         def do_GET(self):
             route=urlsplit(self.path).path
-            if route not in ('/api/world-events','/api/wynn-auth','/world-events.js','/world-events.css','/api/ingredients','/ingredient-finder.js','/ingredient-finder.css','/api/account-overview','/account-overview.js','/account-overview.css'):
+            if route not in ('/api/world-events','/api/wynn-auth','/world-events.js','/world-events.css','/api/ingredients','/api/materials','/material-finder.js','/ingredient-finder.js','/ingredient-finder.css','/api/account-overview','/account-overview.js','/account-overview.css'):
                 return super().do_GET()
             if not self.allowed():return self.send_json({'error':'Local access only'},403)
             if route=='/api/world-events':return self.send_json(self.server.dashboard.events_report())
             if route=='/api/wynn-auth':return self.send_json(self.server.dashboard.api.report())
             if route=='/api/account-overview':return self.send_json(self.server.dashboard.overview.report())
             if route=='/api/ingredients':return self.send_json(self.server.dashboard.ingredients.report())
+            if route=='/api/materials':return self.send_json(self.server.dashboard.materials.report())
             try:return self.send_bytes((ROOT/'web'/route[1:]).read_bytes(),'text/javascript; charset=utf-8' if route.endswith('.js') else 'text/css; charset=utf-8')
             except OSError:return self.send_json({'error':'Asset unavailable'},404)
         def do_POST(self):
@@ -147,6 +150,6 @@ def extend(BaseDashboard,BaseHandler):
                 return self.send_json({'error':str(e) if route!='/api/wynn-auth' or type(e) is ValueError else 'Authentication request failed.'},400)
             except OSError:return self.send_json({'error':'Could not save local configuration or reach source.'},500)
         def log_message(self,fmt,*args):
-            if self.path.startswith(('/api/wynn-auth','/api/world-events','/api/ingredients','/api/account-overview')):return
+            if self.path.startswith(('/api/wynn-auth','/api/world-events','/api/ingredients','/api/materials','/api/account-overview')):return
             return super().log_message(fmt,*args)
     return ExpandedDashboard,ExpandedHandler

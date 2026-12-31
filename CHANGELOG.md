@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6
+- Standalone Material finder for all four gathering professions, with 112 documented material outputs plus additional material entries returned by the public item database.
+- Name/alias, gathering and crafting profession, material type, quality tier, gathering-level and recorded-node filters.
+- Reuse the existing beacon dialog with actual gathering map positions, best-density, nearest and exact selection. Generic shared resource names stay explicitly ambiguous.
+- Shared hourly item-catalog cache, lazy hourly gathering-map cache, and a searchable reference catalog if either source is offline. No mod or updater replacement.
+
 ## 0.3.5
 - Account overview with all API-visible characters, combat and profession levels, completion counters, and local tracked-stock captures.
 - One confirmed inventory snapshot per character, one shared-bank cache per account and Minecraft instance, and an explicitly unassigned character-bank cache.

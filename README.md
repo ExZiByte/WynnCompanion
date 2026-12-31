@@ -285,3 +285,31 @@ stock from separate capture dates into a verified live total.
 No mod update is required for this release. The existing launcher/updater
 continues to work. A future full-bank feature will need a verified WynnExtras
 cache interface and a companion bridge update.
+
+### Material finder (0.3.6)
+
+Open **Material finder** in the sidebar, next to the existing Ingredient finder.
+Search by material name (including wood/plank aliases), gathering profession,
+crafting use, material type, level, or quality tier. It starts with 112 known
+material outputs from the four gathering professions' Wiki reference tables
+([Mining](https://wynncraft.wiki.gg/wiki/Mining),
+[Woodcutting](https://wynncraft.wiki.gg/wiki/Woodcutting),
+[Farming](https://wynncraft.wiki.gg/wiki/Farming),
+[Fishing](https://wynncraft.wiki.gg/wiki/Fishing)) and adds material entries
+returned by the shared official Wynncraft item database.
+The three quality tiers use the same gathering spots and are grouped together.
+
+The official [gathering map](https://docs.wynncraft.com/modules/map/list-gathering-nodes)
+supplies exact coordinates. **Find locations** opens the existing best-density,
+closest, or exact-position beacon dialog. Density is not a measure of gather
+speed or expected yield. Generic shared resource names (notably Dernic and
+Molten) can refer to more than one profession; when the map does not distinguish
+them, the app shows candidate nodes with a warning and does not automatically
+recommend a best or closest node. Map placement type does not identify profession.
+A material with no verified positions remains searchable, with Wiki and manual
+coordinate options.
+
+The item catalog is shared with Ingredient finder, and the gathering-map
+cache is loaded lazily for materials and refreshed at most hourly on success.
+The bundled material reference remains searchable if an API request fails.
+No in-game bridge changes or new launcher are required.

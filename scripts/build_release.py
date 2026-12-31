@@ -10,7 +10,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 REQUIRED=('VERSION','completion_tracker.py','server.py','profession_sync.py','navigation_sync.py',
           'account_sync.py','profile_header.py','profile_media.py','stack_tooltips.py','web/index.html',
-          'web/app.js','event_alerts.py','ingredient_catalog.py','web/ingredient-finder.js','web/ingredient-finder.css','account_overview.py','web/account-overview.js','web/account-overview.css','web/completion-tracker.js','data/plan.json','data/full-cart.json','data/cart-1-103.json')
+          'web/app.js','event_alerts.py','ingredient_catalog.py','material_catalog.py','web/material-finder.js','web/ingredient-finder.js','web/ingredient-finder.css','account_overview.py','web/account-overview.js','web/account-overview.css','web/completion-tracker.js','data/plan.json','data/full-cart.json','data/cart-1-103.json')
 SKIP={'wynn_update.py','install-sync-countdown.py','market_tracker.py'}
 
 
